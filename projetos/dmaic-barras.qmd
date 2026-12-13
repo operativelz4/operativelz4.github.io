@@ -1,0 +1,220 @@
+---
+title: "Case 2: Elevação do Índice de Performance (OEE) em Setor Multiproduto"
+subtitle: "Otimização de fluxo contínuo, setup e estabilidade de processo via DMAIC"
+---
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-4}
+::: {.kpi-card}
+::: {.kpi-label}
+Performance Setorial (OEE)
+:::
+::: {.kpi-value}
++[X p.p.] ganho
+:::
+::: {.kpi-desc}
+Evolução de `[X%]` para `[Y%]` nas 3 linhas contínuas do setor.
+:::
+:::
+:::
+
+::: {.g-col-12 .g-col-md-4}
+::: {.kpi-card .kpi-saving}
+::: {.kpi-label}
+Saving Realizado (5 Meses)
+:::
+::: {.kpi-value}
+&gt; R$ 1,1M
+:::
+::: {.kpi-desc}
+Economia auditada via diluição de custo fixo e redução de perdas.
+:::
+:::
+:::
+
+::: {.g-col-12 .g-col-md-4}
+::: {.kpi-card .kpi-saving}
+::: {.kpi-label}
+Saving Anualizado
+:::
+::: {.kpi-value}
+&gt; R$ 2,0M / ano
+:::
+::: {.kpi-desc}
+Superando a projeção inicial de > R$ 1,5M / ano (+36,2%).
+:::
+:::
+:::
+:::
+
+::: {.callout-note}
+## Nota
+Indicadores operacionais internos, especificações de processo e parâmetros reais de teste foram censurados (`[X%]`, `[R$ X]`, `[N]`). Os scripts Python abaixo utilizam **dados sintéticos ilustrativos** para demonstrar exemplos dos testes estatísticos aplicados na etapa de análise.
+:::
+
+## 1. Define — Contexto e Meta do Negócio
+
+Em um setor multiproduto operando com 3 linhas contínuas de alta variedade de SKUs, a perda de eficiência global (OEE) decorria da combinação de paradas por setup/higienização, redução de velocidade e retrabalho dimensional, elevando o custo de transformação para `[R$ X / unidade]`.
+
+* **Indicador Primário (Y):** Índice de Performance / OEE consolidado do setor.
+* **Baseline:** `[X%]` no período pré-projeto.
+* **Meta:** Elevar a performance setorial para `≥ [Y%]` e reduzir perdas operacionais associadas.
+* **Saving Projetado:** **> R$ 1,5M / ano**.
+
+---
+
+## 2. Measure — Estratificação das Variáveis Críticas (X's)
+
+Através de mapeamento SIPOC, fluxograma de processo e Matriz de Causa e Efeito, foram priorizados indicadores operacionais de entrada (`X's`) abrangendo planejamento, setup, estabilidade térmica, corte e perdas para coleta estratificada em chão de fábrica:
+
+1. **Aderência ao Lote Mínimo Econômico (X_1):** Proporção de campanhas programadas abaixo de `[X horas]` excedendo a tolerância operacional de `[Y%]`.
+2. **Tempo de Setup e Higienização (X_2):** Impacto médio de `[X%]` na disponibilidade por trocas de SKU e limpeza alergênica (meta `≤ [Y min]`).
+3. **Estabilidade Térmica de Processo (X_3):** Gradiente térmico entre zonas de resfriamento limitando a cadência nominal da linha (`[X °C]` vs. faixa `[Y–Z °C]`).
+4. **Dispersão Dimensional de Corte (X_4):** Variação de comprimento entre vias paralelas da guilhotina fora da tolerância de `± [Y mm]` em `[N]` medições auditadas.
+5. **Retrabalho e Perdas Orgânicas (X_5):** Índice consolidado de reprocesso e varredura em `[X%]` (meta `≤ [Y%]`).
+
+---
+
+## 3. Analyze — Validação Estatística de Causa Raiz (Exemplos)
+
+As variáveis priorizadas na etapa *Measure* foram submetidas a testes formais de hipótese no **Minitab** e auditadas em **Python** para separar causas raiz reais de ruído comum de processo. Abaixo estão **dois exemplos representativos** da bateria de validações executadas (com dados sintéticos):
+
+### Exemplo A — Aderência ao Lote Mínimo (Teste Z de 1 Proporção)
+
+Para avaliar a fragmentação das ordens de produção (H₀: p ≤ p₀ vs. H₁: p > p₀), aplicou-se o **Teste Z de 1 Proporção** comparando a taxa observada de campanhas curtas contra o limite máximo tolerado pelo planejamento (`[Y%]`). No exemplo ilustrativo abaixo (N = 150 ordens sintéticas), a proporção observada supera significativamente a meta (p < 0,001), comprovando o excesso de setups induzido pelo sequenciamento.
+
+```{python}
+import numpy as np
+import pandas as pd
+import plotly.graph_objects as go
+from statsmodels.stats.proportion import proportions_ztest, proportion_confint
+
+# Dataset sintético ilustrativo (substituindo parâmetros internos sob NDA)
+n_ordens_sint = 150
+ordens_curtas_sint = 54
+limite_meta_sint = 0.15  # Referência ilustrativa censurada como [Y%] no texto
+
+prop_obs = ordens_curtas_sint / n_ordens_sint
+z_stat, p_val = proportions_ztest(
+    count=ordens_curtas_sint,
+    nobs=n_ordens_sint,
+    value=limite_meta_sint,
+    alternative="larger",
+    prop_var=limite_meta_sint
+)
+ic_inf, ic_sup = proportion_confint(ordens_curtas_sint, n_ordens_sint, alpha=0.05, method="normal")
+
+resumo_prop = pd.DataFrame({
+    "Parâmetro (Amostra Sintética)": [
+        "Total de Ordens Avaliadas (N)",
+        "Ordens Abaixo do Lote Mínimo",
+        "Proporção Observada (%)",
+        "Limite Máximo Tolerado (Benchmark Sintético)",
+        "Estatística Z",
+        "Valor-p"
+    ],
+    "Resultado": [
+        f"{n_ordens_sint}",
+        f"{ordens_curtas_sint}",
+        f"{prop_obs*100:.1f}%",
+        f"{limite_meta_sint*100:.1f}%",
+        f"{z_stat:.2f}",
+        "< 0,001"
+    ]
+})
+display(resumo_prop)
+
+fig_prop = go.Figure()
+fig_prop.add_trace(go.Bar(
+    x=["Meta Máxima Tolerada<br>(Benchmark Sintético)", "Proporção Observada<br>(Amostra Sintética)"],
+    y=[limite_meta_sint * 100, prop_obs * 100],
+    marker_color=["#059669", "#dc2626"],
+    text=[f"{limite_meta_sint*100:.1f}%", f"{prop_obs*100:.1f}%"],
+    textposition="outside",
+    error_y=dict(
+        type="data",
+        array=[0, (ic_sup - prop_obs) * 100],
+        arrayminus=[0, (prop_obs - ic_inf) * 100],
+        visible=True
+    ),
+    width=0.42
+))
+fig_prop.add_hline(y=limite_meta_sint * 100, line_dash="dash", line_color="#0f172a")
+fig_prop.update_layout(
+    title=f"Exemplo A — Teste Z de 1 Proporção (Dados Sintéticos: Z = {z_stat:.2f}; p < 0,001)",
+    yaxis_title="Proporção de Ordens Fora do Padrão (%)",
+    yaxis_range=[0, 50],
+    template="plotly_white",
+    height=390,
+    showlegend=False
+)
+fig_prop.show()
+```
+
+### Exemplo B — Dispersão Dimensional entre Vias de Corte (ANOVA de Um Fator)
+
+Para verificar se a variação de comprimento do produto decorria de ruído aleatório da massa ou de desbalanço mecânico entre as vias paralelas da guilhotina, aplicou-se **ANOVA de Um Fator** (N = 500 medições sintéticas distribuídas em 5 vias). O teste confirmou diferença estatisticamente significativa entre as médias das vias (p < 0,001), demonstrando que, mesmo em processos contínuos com alta variabilidade inerente (baixo R²), existe um efeito fixo acionável de desalinhamento mecânico antes de qualquer ajuste de formulação.
+
+```{python}
+import statsmodels.api as sm
+from statsmodels.formula.api import ols
+
+# Dataset sintético ilustrativo de desvio dimensional por via de corte
+rng = np.random.default_rng(108)
+vias = ["Via 1", "Via 2", "Via 3", "Via 4", "Via 5"]
+medias_sint = [-1.8, -1.7, -1.6, -0.4, -1.9]
+dp_sint = 2.6
+
+dados_sint = []
+for via, mu in zip(vias, medias_sint):
+    vals = rng.normal(loc=mu, scale=dp_sint, size=100)
+    for v in vals:
+        dados_sint.append({"Via": via, "Desvio_mm": v})
+
+df_vias = pd.DataFrame(dados_sint)
+modelo = ols("Desvio_mm ~ C(Via)", data=df_vias).fit()
+anova_tab = sm.stats.anova_lm(modelo, typ=2)
+f_stat = anova_tab.loc["C(Via)", "F"]
+p_anova = anova_tab.loc["C(Via)", "PR(>F)"]
+r2_sint = modelo.rsquared * 100
+
+resumo_anova = pd.DataFrame({
+    "Fonte de Variação (Sintético)": ["Entre Vias de Corte", "Erro (Dentro das Vias)", "Total"],
+    "GL": [4, 495, 499],
+    "Valor F": [f"{f_stat:.2f}", "—", "—"],
+    "Valor-p": ["< 0,001" if p_anova < 0.001 else f"{p_anova:.4f}", "—", "—"],
+    "R² Modelo": [f"{r2_sint:.2f}%", "—", "—"]
+})
+display(resumo_anova)
+
+fig_anova = go.Figure()
+cores_vias = ["#3b82f6", "#3b82f6", "#3b82f6", "#dc2626", "#3b82f6"]
+for via, cor in zip(vias, cores_vias):
+    sub = df_vias[df_vias["Via"] == via]
+    fig_anova.add_trace(go.Box(
+        y=sub["Desvio_mm"],
+        name=via,
+        marker_color=cor,
+        boxmean=True
+    ))
+
+fig_anova.add_hline(y=0, line_dash="dash", line_color="#059669", annotation_text="Nominal")
+fig_anova.update_layout(
+    title=f"Exemplo B — ANOVA de Um Fator por Via de Corte (Dados Sintéticos: F = {f_stat:.2f}; p < 0,001)",
+    yaxis_title="Desvio Dimensional Ilustrativo (mm)",
+    template="plotly_white",
+    height=410,
+    showlegend=False
+)
+fig_anova.show()
+```
+
+---
+
+## 4. Improve & Control — Engenharia de Processo, Governança e Resultados
+
+Com base nas causas raiz validadas estatisticamente ao longo de todo o diagnóstico, foi executado um plano de ação multifrente abrangendo planejamento, engenharia mecânica e rotina operacional:
+
+1. **Alinhamento entre PCP e Produção:** Definição e pactuação de critérios formais de programação entre Planejamento e Produção para respeitar o lote mínimo econômico e sequenciar SKUs por afinidade alergênica, reduzindo setups e perdas de partida.
+2. **Padronização Mecânica e Estabilidade de Linha:** Equalização e calibração individualizada das vias de corte, ajuste de guias de alimentação e padronização de parâmetros operativos nas 3 linhas contínuas.
+3. **Rotina de Governança e Sustentação:** Consolidação dos critérios de liberação de ordens e verificação periódica de estabilidade com as lideranças de fábrica, garantindo a sustentação dos ganhos e alcançando **`> R$ 1,1M`** realizados em 5 meses (**`> R$ 2,0M / ano`** anualizado).

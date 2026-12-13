@@ -1,0 +1,95 @@
+---
+pagetitle: "Luiz Gustavo Otovicz | Dados & Excelência Operacional"
+page-layout: full
+toc: false
+---
+
+::: {.hero-banner}
+# Luiz Gustavo Otovicz
+::: {.hero-subtitle}
+**Excelência Operacional & Ciência de Dados** — Otimização de processos industriais orientada por inferência estatística, engenharia de indicadores (SQL/Python) e metodologia Lean Six Sigma (DMAIC).
+:::
+::: {.badge-row}
+[Lean Six Sigma Green Belt]{.tech-badge}
+[Python (Pandas · SciPy · Statsmodels)]{.tech-badge}
+[Minitab]{.tech-badge}
+[SQL & PostgreSQL]{.tech-badge}
+[Controle Estatístico de Processo (CEP)]{.tech-badge}
+[OEE · SMED · MES]{.tech-badge}
+:::
+:::
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-4}
+::: {.kpi-card .kpi-saving}
+::: {.kpi-label}
+Saving Anualizado Projetado
+:::
+::: {.kpi-value}
+&gt; R$ 2,3M / ano
+:::
+::: {.kpi-desc}
+Impacto financeiro consolidado dos dois projetos DMAIC concluídos.
+:::
+:::
+:::
+
+::: {.g-col-12 .g-col-md-4}
+::: {.kpi-card .kpi-saving}
+::: {.kpi-label}
+Saving Realizado Auditado
+:::
+::: {.kpi-value}
+&gt; R$ 1,1M
+:::
+::: {.kpi-desc}
+Redução direta comprovada no custo de transformação nos primeiros 5 meses pós-projeto.
+:::
+:::
+:::
+
+::: {.g-col-12 .g-col-md-4}
+::: {.kpi-card}
+::: {.kpi-label}
+Rigor Metodológico
+:::
+::: {.kpi-value}
+60 Ações Implantadas
+:::
+::: {.kpi-desc}
+Validação de causa raiz por testes de hipótese (p < 0,001), Poka-Yokes e SMED.
+:::
+:::
+:::
+:::
+
+::: {.callout-note}
+## Nota de Confidencialidade (NDA)
+Para proteção de segredo industrial, **valores operacionais internos (eficiências, velocidades de linha, custos unitários e parâmetros de máquina) foram censurados** (`[X%]`, `[R$ X]`), apresentando os **resultados financeiros em ordens de grandeza** para demonstração de impacto sem exposição contábil. Os datasets nos blocos de código Python são **sintéticos e ilustrativos**, preservando fielmente a estrutura estatística aplicada nos projetos reais.
+:::
+
+## Estudos de Caso (DMAIC)
+
+::: {.case-card}
+### [1. Redução de Gargalo em Linha de Embalagem Flowpack](projetos/dmaic-flowpack.qmd)
+::: {.case-meta}
+[Saving: > R$ 270 mil / ano]{.tag-pill .saving-pill}
+[Teste t Pareado & Análise Bimodal]{.tag-pill}
+[Custo Zero de CapEx (21 Ações)]{.tag-pill}
+:::
+Eliminação do principal gargalo de disponibilidade de uma linha contínua através de rearranjo físico de fluxo (Poka-Yoke), guias mecânicas de conformação e correção de viés sistemático de calibração no check-peso (`p < 0,001`).
+
+[Ver metodologia, teste estatístico e resultados →](projetos/dmaic-flowpack.qmd){.btn-case}
+:::
+
+::: {.case-card}
+### [2. Elevação do Índice de Performance (OEE) em Setor Multiproduto](projetos/dmaic-barras.qmd)
+::: {.case-meta}
+[Saving: > R$ 2,0M / ano]{.tag-pill .saving-pill}
+[Teste Z de Proporção & ANOVA de Um Fator]{.tag-pill}
+[Governança PCP/Produção · SMED · CEP]{.tag-pill}
+:::
+Elevação da performance global de 3 linhas produtivas contínuas (superando a meta em +36% no saving anualizado) via estratificação multivariada de perdas, alinhamento operacional entre PCP e Produção, redução de setup e estabilização mecânica de corte.
+
+[Ver metodologia, teste estatístico e resultados →](projetos/dmaic-barras.qmd){.btn-case}
+:::

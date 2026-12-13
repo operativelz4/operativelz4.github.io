@@ -1,0 +1,38 @@
+project:
+  type: website
+  output-dir: _site
+
+lang: pt-BR
+
+website:
+  title: "Luiz Gustavo Otovicz"
+  navbar:
+    background: "#0f172a"
+    foreground: "#f8fafc"
+    left:
+      - href: index.qmd
+        text: Visão Geral
+      - href: projetos/dmaic-flowpack.qmd
+        text: "Case 1: Gargalo Flowpack"
+      - href: projetos/dmaic-barras.qmd
+        text: "Case 2: Performance OEE"
+    right:
+      - icon: github
+        href: https://github.com/operalz4
+        aria-label: GitHub
+      - icon: linkedin
+        href: https://www.linkedin.com/in/luiz-gustavo-otovicz-377331278/
+        aria-label: LinkedIn
+
+format:
+  html:
+    theme: zephyr
+    css: styles.css
+    toc: true
+    toc-title: "Nesta página"
+    code-fold: true
+    code-summary: "Auditar script estatístico (Python)"
+    df-print: paged
+
+execute:
+  freeze: auto
