@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Case 2: Elevação do Índice de Performance (OEE) em Setor Multiproduto – Luiz Gustavo Otovicz</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-5ac49b8d67841b5edb131482e6d84039.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nenhum resultado",
+    "search-matching-documents-text": "documentos correspondentes",
+    "search-copy-link-title": "Copiar link para a busca",
+    "search-hide-matches-text": "Esconder correspondências adicionais",
+    "search-more-match-text": "mais correspondência neste documento",
+    "search-more-matches-text": "mais correspondências neste documento",
+    "search-clear-button-title": "Limpar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Procurar"
+  }
+}</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+<script>
+
+window.PlotlyConfig = {MathJaxConfig: 'local'};
+
+if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}
+
+</script>
+
+<script type="module">import "https://cdn.plot.ly/plotly-4.1.1.min"</script>
+
+
+
+
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Pular para o conteúdo principal</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Luiz Gustavo Otovicz</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Alternar de navegação" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Visão Geral</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../projetos/dmaic-flowpack.html"> 
+<span class="menu-text">Case 1: Gargalo Flowpack</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="../projetos/dmaic-barras.html" aria-current="page"> 
+<span class="menu-text">Case 2: Performance OEE</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/operalz4"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/luiz-gustavo-otovicz-377331278/"> <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Procurar"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Nesta página</h2>
+   
+  <ul>
+  <li><a href="#define-contexto-e-meta-do-negócio" id="toc-define-contexto-e-meta-do-negócio" class="nav-link active" data-scroll-target="#define-contexto-e-meta-do-negócio">1. Define — Contexto e Meta do Negócio</a></li>
+  <li><a href="#measure-estratificação-das-variáveis-críticas-xs" id="toc-measure-estratificação-das-variáveis-críticas-xs" class="nav-link" data-scroll-target="#measure-estratificação-das-variáveis-críticas-xs">2. Measure — Estratificação das Variáveis Críticas (X’s)</a></li>
+  <li><a href="#analyze-validação-estatística-de-causa-raiz-exemplos" id="toc-analyze-validação-estatística-de-causa-raiz-exemplos" class="nav-link" data-scroll-target="#analyze-validação-estatística-de-causa-raiz-exemplos">3. Analyze — Validação Estatística de Causa Raiz (Exemplos)</a>
+  <ul class="collapse">
+  <li><a href="#exemplo-a-aderência-ao-lote-mínimo-teste-z-de-1-proporção" id="toc-exemplo-a-aderência-ao-lote-mínimo-teste-z-de-1-proporção" class="nav-link" data-scroll-target="#exemplo-a-aderência-ao-lote-mínimo-teste-z-de-1-proporção">Exemplo A — Aderência ao Lote Mínimo (Teste Z de 1 Proporção)</a></li>
+  <li><a href="#exemplo-b-dispersão-dimensional-entre-vias-de-corte-anova-de-um-fator" id="toc-exemplo-b-dispersão-dimensional-entre-vias-de-corte-anova-de-um-fator" class="nav-link" data-scroll-target="#exemplo-b-dispersão-dimensional-entre-vias-de-corte-anova-de-um-fator">Exemplo B — Dispersão Dimensional entre Vias de Corte (ANOVA de Um Fator)</a></li>
+  </ul></li>
+  <li><a href="#improve-control-engenharia-de-processo-governança-e-resultados" id="toc-improve-control-engenharia-de-processo-governança-e-resultados" class="nav-link" data-scroll-target="#improve-control-engenharia-de-processo-governança-e-resultados">4. Improve &amp; Control — Engenharia de Processo, Governança e Resultados</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Case 2: Elevação do Índice de Performance (OEE) em Setor Multiproduto</h1>
+<p class="subtitle lead">Otimização de fluxo contínuo, setup e estabilidade de processo via DMAIC</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="grid">
+<div class="g-col-12 g-col-md-4">
+<div class="kpi-card">
+<div class="kpi-label">
+<p>Performance Setorial (OEE)</p>
+</div>
+<div class="kpi-value">
+<p>+[X p.p.] ganho</p>
+</div>
+<div class="kpi-desc">
+<p>Evolução de <code>[X%]</code> para <code>[Y%]</code> nas 3 linhas contínuas do setor.</p>
+</div>
+</div>
+</div>
+<div class="g-col-12 g-col-md-4">
+<div class="kpi-card kpi-saving">
+<div class="kpi-label">
+<p>Saving Realizado (5 Meses)</p>
+</div>
+<div class="kpi-value">
+<blockquote class="blockquote">
+<p>R$ 1,1M</p>
+</blockquote>
+</div>
+<div class="kpi-desc">
+<p>Economia auditada via diluição de custo fixo e redução de perdas.</p>
+</div>
+</div>
+</div>
+<div class="g-col-12 g-col-md-4">
+<div class="kpi-card kpi-saving">
+<div class="kpi-label">
+<p>Saving Anualizado</p>
+</div>
+<div class="kpi-value">
+<blockquote class="blockquote">
+<p>R$ 2,0M / ano</p>
+</blockquote>
+</div>
+<div class="kpi-desc">
+<p>Superando a projeção inicial de &gt; R$ 1,5M / ano (+36,2%).</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Nota
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Indicadores operacionais internos, especificações de processo e parâmetros reais de teste foram censurados (<code>[X%]</code>, <code>[R$ X]</code>, <code>[N]</code>). Os scripts Python abaixo utilizam <strong>dados sintéticos ilustrativos</strong> para demonstrar exemplos dos testes estatísticos aplicados na etapa de análise.</p>
+</div>
+</div>
+<section id="define-contexto-e-meta-do-negócio" class="level2">
+<h2 class="anchored" data-anchor-id="define-contexto-e-meta-do-negócio">1. Define — Contexto e Meta do Negócio</h2>
+<p>Em um setor multiproduto operando com 3 linhas contínuas de alta variedade de SKUs, a perda de eficiência global (OEE) decorria da combinação de paradas por setup/higienização, redução de velocidade e retrabalho dimensional, elevando o custo de transformação para <code>[R$ X / unidade]</code>.</p>
+<ul>
+<li><strong>Indicador Primário (Y):</strong> Índice de Performance / OEE consolidado do setor.</li>
+<li><strong>Baseline:</strong> <code>[X%]</code> no período pré-projeto.</li>
+<li><strong>Meta:</strong> Elevar a performance setorial para <code>≥ [Y%]</code> e reduzir perdas operacionais associadas.</li>
+<li><strong>Saving Projetado:</strong> <strong>&gt; R$ 1,5M / ano</strong>.</li>
+</ul>
+<hr>
+</section>
+<section id="measure-estratificação-das-variáveis-críticas-xs" class="level2">
+<h2 class="anchored" data-anchor-id="measure-estratificação-das-variáveis-críticas-xs">2. Measure — Estratificação das Variáveis Críticas (X’s)</h2>
+<p>Através de mapeamento SIPOC, fluxograma de processo e Matriz de Causa e Efeito, foram priorizados indicadores operacionais de entrada (<code>X's</code>) abrangendo planejamento, setup, estabilidade térmica, corte e perdas para coleta estratificada em chão de fábrica:</p>
+<ol type="1">
+<li><strong>Aderência ao Lote Mínimo Econômico (X_1):</strong> Proporção de campanhas programadas abaixo de <code>[X horas]</code> excedendo a tolerância operacional de <code>[Y%]</code>.</li>
+<li><strong>Tempo de Setup e Higienização (X_2):</strong> Impacto médio de <code>[X%]</code> na disponibilidade por trocas de SKU e limpeza alergênica (meta <code>≤ [Y min]</code>).</li>
+<li><strong>Estabilidade Térmica de Processo (X_3):</strong> Gradiente térmico entre zonas de resfriamento limitando a cadência nominal da linha (<code>[X °C]</code> vs.&nbsp;faixa <code>[Y–Z °C]</code>).</li>
+<li><strong>Dispersão Dimensional de Corte (X_4):</strong> Variação de comprimento entre vias paralelas da guilhotina fora da tolerância de <code>± [Y mm]</code> em <code>[N]</code> medições auditadas.</li>
+<li><strong>Retrabalho e Perdas Orgânicas (X_5):</strong> Índice consolidado de reprocesso e varredura em <code>[X%]</code> (meta <code>≤ [Y%]</code>).</li>
+</ol>
+<hr>
+</section>
+<section id="analyze-validação-estatística-de-causa-raiz-exemplos" class="level2">
+<h2 class="anchored" data-anchor-id="analyze-validação-estatística-de-causa-raiz-exemplos">3. Analyze — Validação Estatística de Causa Raiz (Exemplos)</h2>
+<p>As variáveis priorizadas na etapa <em>Measure</em> foram submetidas a testes formais de hipótese no <strong>Minitab</strong> e auditadas em <strong>Python</strong> para separar causas raiz reais de ruído comum de processo. Abaixo estão <strong>dois exemplos representativos</strong> da bateria de validações executadas (com dados sintéticos):</p>
+<section id="exemplo-a-aderência-ao-lote-mínimo-teste-z-de-1-proporção" class="level3">
+<h3 class="anchored" data-anchor-id="exemplo-a-aderência-ao-lote-mínimo-teste-z-de-1-proporção">Exemplo A — Aderência ao Lote Mínimo (Teste Z de 1 Proporção)</h3>
+<p>Para avaliar a fragmentação das ordens de produção (H₀: p ≤ p₀ vs.&nbsp;H₁: p &gt; p₀), aplicou-se o <strong>Teste Z de 1 Proporção</strong> comparando a taxa observada de campanhas curtas contra o limite máximo tolerado pelo planejamento (<code>[Y%]</code>). No exemplo ilustrativo abaixo (N = 150 ordens sintéticas), a proporção observada supera significativamente a meta (p &lt; 0,001), comprovando o excesso de setups induzido pelo sequenciamento.</p>
+<div id="2e2d258d" class="cell" data-execution_count="1">
+<details class="code-fold">
+<summary>Auditar script estatístico (Python)</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> plotly.graph_objects <span class="im">as</span> go</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> statsmodels.stats.proportion <span class="im">import</span> proportions_ztest, proportion_confint</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Dataset sintético ilustrativo (substituindo parâmetros internos sob NDA)</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>n_ordens_sint <span class="op">=</span> <span class="dv">150</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>ordens_curtas_sint <span class="op">=</span> <span class="dv">54</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>limite_meta_sint <span class="op">=</span> <span class="fl">0.15</span>  <span class="co"># Referência ilustrativa censurada como [Y%] no texto</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>prop_obs <span class="op">=</span> ordens_curtas_sint <span class="op">/</span> n_ordens_sint</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>z_stat, p_val <span class="op">=</span> proportions_ztest(</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    count<span class="op">=</span>ordens_curtas_sint,</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    nobs<span class="op">=</span>n_ordens_sint,</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    value<span class="op">=</span>limite_meta_sint,</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    alternative<span class="op">=</span><span class="st">"larger"</span>,</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    prop_var<span class="op">=</span>limite_meta_sint</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>ic_inf, ic_sup <span class="op">=</span> proportion_confint(ordens_curtas_sint, n_ordens_sint, alpha<span class="op">=</span><span class="fl">0.05</span>, method<span class="op">=</span><span class="st">"normal"</span>)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>resumo_prop <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Parâmetro (Amostra Sintética)"</span>: [</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Total de Ordens Avaliadas (N)"</span>,</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Ordens Abaixo do Lote Mínimo"</span>,</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Proporção Observada (%)"</span>,</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Limite Máximo Tolerado (Benchmark Sintético)"</span>,</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Estatística Z"</span>,</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Valor-p"</span></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>    ],</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Resultado"</span>: [</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>        <span class="ss">f"</span><span class="sc">{</span>n_ordens_sint<span class="sc">}</span><span class="ss">"</span>,</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>        <span class="ss">f"</span><span class="sc">{</span>ordens_curtas_sint<span class="sc">}</span><span class="ss">"</span>,</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>        <span class="ss">f"</span><span class="sc">{</span>prop_obs<span class="op">*</span><span class="dv">100</span><span class="sc">:.1f}</span><span class="ss">%"</span>,</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>        <span class="ss">f"</span><span class="sc">{</span>limite_meta_sint<span class="op">*</span><span class="dv">100</span><span class="sc">:.1f}</span><span class="ss">%"</span>,</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>        <span class="ss">f"</span><span class="sc">{</span>z_stat<span class="sc">:.2f}</span><span class="ss">"</span>,</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>        <span class="st">"&lt; 0,001"</span></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>    ]</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>display(resumo_prop)</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>fig_prop <span class="op">=</span> go.Figure()</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>fig_prop.add_trace(go.Bar(</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>    x<span class="op">=</span>[<span class="st">"Meta Máxima Tolerada&lt;br&gt;(Benchmark Sintético)"</span>, <span class="st">"Proporção Observada&lt;br&gt;(Amostra Sintética)"</span>],</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>    y<span class="op">=</span>[limite_meta_sint <span class="op">*</span> <span class="dv">100</span>, prop_obs <span class="op">*</span> <span class="dv">100</span>],</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>    marker_color<span class="op">=</span>[<span class="st">"#059669"</span>, <span class="st">"#dc2626"</span>],</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>    text<span class="op">=</span>[<span class="ss">f"</span><span class="sc">{</span>limite_meta_sint<span class="op">*</span><span class="dv">100</span><span class="sc">:.1f}</span><span class="ss">%"</span>, <span class="ss">f"</span><span class="sc">{</span>prop_obs<span class="op">*</span><span class="dv">100</span><span class="sc">:.1f}</span><span class="ss">%"</span>],</span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>    textposition<span class="op">=</span><span class="st">"outside"</span>,</span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>    error_y<span class="op">=</span><span class="bu">dict</span>(</span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>        <span class="bu">type</span><span class="op">=</span><span class="st">"data"</span>,</span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>        array<span class="op">=</span>[<span class="dv">0</span>, (ic_sup <span class="op">-</span> prop_obs) <span class="op">*</span> <span class="dv">100</span>],</span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>        arrayminus<span class="op">=</span>[<span class="dv">0</span>, (prop_obs <span class="op">-</span> ic_inf) <span class="op">*</span> <span class="dv">100</span>],</span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>        visible<span class="op">=</span><span class="va">True</span></span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>    width<span class="op">=</span><span class="fl">0.42</span></span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>))</span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>fig_prop.add_hline(y<span class="op">=</span>limite_meta_sint <span class="op">*</span> <span class="dv">100</span>, line_dash<span class="op">=</span><span class="st">"dash"</span>, line_color<span class="op">=</span><span class="st">"#0f172a"</span>)</span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>fig_prop.update_layout(</span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>    title<span class="op">=</span><span class="ss">f"Exemplo A — Teste Z de 1 Proporção (Dados Sintéticos: Z = </span><span class="sc">{</span>z_stat<span class="sc">:.2f}</span><span class="ss">; p &lt; 0,001)"</span>,</span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>    yaxis_title<span class="op">=</span><span class="st">"Proporção de Ordens Fora do Padrão (%)"</span>,</span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>    yaxis_range<span class="op">=</span>[<span class="dv">0</span>, <span class="dv">50</span>],</span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a>    template<span class="op">=</span><span class="st">"plotly_white"</span>,</span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>    height<span class="op">=</span><span class="dv">390</span>,</span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>    showlegend<span class="op">=</span><span class="va">False</span></span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>fig_prop.show()</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Parâmetro (Amostra Sintética)</th>
+<th data-quarto-table-cell-role="th">Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>Total de Ordens Avaliadas (N)</td>
+<td>150</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>Ordens Abaixo do Lote Mínimo</td>
+<td>54</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>Proporção Observada (%)</td>
+<td>36.0%</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>Limite Máximo Tolerado (Benchmark Sintético)</td>
+<td>15.0%</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>Estatística Z</td>
+<td>7.20</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">5</th>
+<td>Valor-p</td>
+<td>&lt; 0,001</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div style="height:390px; width:100%;">            <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script><script>if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}</script>                <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-4.1.1.min.js" integrity="sha256-O24V1F27f8pb0glCkelh3cVHLNiHAJ5gCaVtq2aNch8=" crossorigin="anonymous"></script>                <div id="1236802c-378d-4e24-acd0-c7367ae40a5b" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("1236802c-378d-4e24-acd0-c7367ae40a5b")) {                    Plotly.newPlot(                        "1236802c-378d-4e24-acd0-c7367ae40a5b",                        [{"error_y":{"array":[0,7.681458682168496],"arrayminus":[0,7.681458682168496],"type":"data","visible":true},"marker":{"color":["#059669","#dc2626"]},"text":["15.0%","36.0%"],"textposition":"outside","width":0.42,"x":["Meta M\u00e1xima Tolerada\u003cbr\u003e(Benchmark Sint\u00e9tico)","Propor\u00e7\u00e3o Observada\u003cbr\u003e(Amostra Sint\u00e9tica)"],"y":[15.0,36.0],"type":"bar"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","margin":{"b":0,"l":0,"r":0,"t":30},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"shapes":[{"line":{"color":"#0f172a","dash":"dash"},"type":"line","x0":0,"x1":1,"xref":"x domain","y0":15.0,"y1":15.0,"yref":"y"}],"yaxis":{"title":{"text":"Propor\u00e7\u00e3o de Ordens Fora do Padr\u00e3o (%)"},"range":[0,50]},"title":{"text":"Exemplo A \u2014 Teste Z de 1 Propor\u00e7\u00e3o (Dados Sint\u00e9ticos: Z = 7.20; p \u003c 0,001)"},"height":390,"showlegend":false},                        {"responsive": true}                    ).then(function(){
+                            
+var gd = document.getElementById('1236802c-378d-4e24-acd0-c7367ae40a5b');
+var x = new MutationObserver(function (mutations, observer) {{
+        var display = window.getComputedStyle(gd).display;
+        if (!display || display === 'none') {{
+            console.log([gd, 'removed!']);
+            Plotly.purge(gd);
+            observer.disconnect();
+        }}
+}});
+
+// Listen for the removal of the full notebook cells
+var notebookContainer = gd.closest('#notebook-container');
+if (notebookContainer) {{
+    x.observe(notebookContainer, {childList: true});
+}}
+
+// Listen for the clearing of the current output cell
+var outputEl = gd.closest('.output');
+if (outputEl) {{
+    x.observe(outputEl, {childList: true});
+}}
+
+                        })                };            </script>        </div>
+</div>
+</div>
+</section>
+<section id="exemplo-b-dispersão-dimensional-entre-vias-de-corte-anova-de-um-fator" class="level3">
+<h3 class="anchored" data-anchor-id="exemplo-b-dispersão-dimensional-entre-vias-de-corte-anova-de-um-fator">Exemplo B — Dispersão Dimensional entre Vias de Corte (ANOVA de Um Fator)</h3>
+<p>Para verificar se a variação de comprimento do produto decorria de ruído aleatório da massa ou de desbalanço mecânico entre as vias paralelas da guilhotina, aplicou-se <strong>ANOVA de Um Fator</strong> (N = 500 medições sintéticas distribuídas em 5 vias). O teste confirmou diferença estatisticamente significativa entre as médias das vias (p &lt; 0,001), demonstrando que, mesmo em processos contínuos com alta variabilidade inerente (baixo R²), existe um efeito fixo acionável de desalinhamento mecânico antes de qualquer ajuste de formulação.</p>
+<div id="25159ae6" class="cell" data-execution_count="2">
+<details class="code-fold">
+<summary>Auditar script estatístico (Python)</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> statsmodels.api <span class="im">as</span> sm</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> statsmodels.formula.api <span class="im">import</span> ols</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Dataset sintético ilustrativo de desvio dimensional por via de corte</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">108</span>)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>vias <span class="op">=</span> [<span class="st">"Via 1"</span>, <span class="st">"Via 2"</span>, <span class="st">"Via 3"</span>, <span class="st">"Via 4"</span>, <span class="st">"Via 5"</span>]</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>medias_sint <span class="op">=</span> [<span class="op">-</span><span class="fl">1.8</span>, <span class="op">-</span><span class="fl">1.7</span>, <span class="op">-</span><span class="fl">1.6</span>, <span class="op">-</span><span class="fl">0.4</span>, <span class="op">-</span><span class="fl">1.9</span>]</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>dp_sint <span class="op">=</span> <span class="fl">2.6</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>dados_sint <span class="op">=</span> []</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> via, mu <span class="kw">in</span> <span class="bu">zip</span>(vias, medias_sint):</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    vals <span class="op">=</span> rng.normal(loc<span class="op">=</span>mu, scale<span class="op">=</span>dp_sint, size<span class="op">=</span><span class="dv">100</span>)</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> v <span class="kw">in</span> vals:</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>        dados_sint.append({<span class="st">"Via"</span>: via, <span class="st">"Desvio_mm"</span>: v})</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>df_vias <span class="op">=</span> pd.DataFrame(dados_sint)</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>modelo <span class="op">=</span> ols(<span class="st">"Desvio_mm ~ C(Via)"</span>, data<span class="op">=</span>df_vias).fit()</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>anova_tab <span class="op">=</span> sm.stats.anova_lm(modelo, typ<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>f_stat <span class="op">=</span> anova_tab.loc[<span class="st">"C(Via)"</span>, <span class="st">"F"</span>]</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>p_anova <span class="op">=</span> anova_tab.loc[<span class="st">"C(Via)"</span>, <span class="st">"PR(&gt;F)"</span>]</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>r2_sint <span class="op">=</span> modelo.rsquared <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>resumo_anova <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Fonte de Variação (Sintético)"</span>: [<span class="st">"Entre Vias de Corte"</span>, <span class="st">"Erro (Dentro das Vias)"</span>, <span class="st">"Total"</span>],</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>    <span class="st">"GL"</span>: [<span class="dv">4</span>, <span class="dv">495</span>, <span class="dv">499</span>],</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Valor F"</span>: [<span class="ss">f"</span><span class="sc">{</span>f_stat<span class="sc">:.2f}</span><span class="ss">"</span>, <span class="st">"—"</span>, <span class="st">"—"</span>],</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Valor-p"</span>: [<span class="st">"&lt; 0,001"</span> <span class="cf">if</span> p_anova <span class="op">&lt;</span> <span class="fl">0.001</span> <span class="cf">else</span> <span class="ss">f"</span><span class="sc">{</span>p_anova<span class="sc">:.4f}</span><span class="ss">"</span>, <span class="st">"—"</span>, <span class="st">"—"</span>],</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>    <span class="st">"R² Modelo"</span>: [<span class="ss">f"</span><span class="sc">{</span>r2_sint<span class="sc">:.2f}</span><span class="ss">%"</span>, <span class="st">"—"</span>, <span class="st">"—"</span>]</span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>display(resumo_anova)</span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>fig_anova <span class="op">=</span> go.Figure()</span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>cores_vias <span class="op">=</span> [<span class="st">"#3b82f6"</span>, <span class="st">"#3b82f6"</span>, <span class="st">"#3b82f6"</span>, <span class="st">"#dc2626"</span>, <span class="st">"#3b82f6"</span>]</span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> via, cor <span class="kw">in</span> <span class="bu">zip</span>(vias, cores_vias):</span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>    sub <span class="op">=</span> df_vias[df_vias[<span class="st">"Via"</span>] <span class="op">==</span> via]</span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>    fig_anova.add_trace(go.Box(</span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>        y<span class="op">=</span>sub[<span class="st">"Desvio_mm"</span>],</span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>        name<span class="op">=</span>via,</span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>        marker_color<span class="op">=</span>cor,</span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>        boxmean<span class="op">=</span><span class="va">True</span></span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>    ))</span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>fig_anova.add_hline(y<span class="op">=</span><span class="dv">0</span>, line_dash<span class="op">=</span><span class="st">"dash"</span>, line_color<span class="op">=</span><span class="st">"#059669"</span>, annotation_text<span class="op">=</span><span class="st">"Nominal"</span>)</span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>fig_anova.update_layout(</span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>    title<span class="op">=</span><span class="ss">f"Exemplo B — ANOVA de Um Fator por Via de Corte (Dados Sintéticos: F = </span><span class="sc">{</span>f_stat<span class="sc">:.2f}</span><span class="ss">; p &lt; 0,001)"</span>,</span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>    yaxis_title<span class="op">=</span><span class="st">"Desvio Dimensional Ilustrativo (mm)"</span>,</span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>    template<span class="op">=</span><span class="st">"plotly_white"</span>,</span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a>    height<span class="op">=</span><span class="dv">410</span>,</span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>    showlegend<span class="op">=</span><span class="va">False</span></span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a>fig_anova.show()</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Fonte de Variação (Sintético)</th>
+<th data-quarto-table-cell-role="th">GL</th>
+<th data-quarto-table-cell-role="th">Valor F</th>
+<th data-quarto-table-cell-role="th">Valor-p</th>
+<th data-quarto-table-cell-role="th">R² Modelo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>Entre Vias de Corte</td>
+<td>4</td>
+<td>4.91</td>
+<td>&lt; 0,001</td>
+<td>3.82%</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>Erro (Dentro das Vias)</td>
+<td>495</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>Total</td>
+<td>499</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div style="height:410px; width:100%;">            <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script><script>if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}</script>                <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-4.1.1.min.js" integrity="sha256-O24V1F27f8pb0glCkelh3cVHLNiHAJ5gCaVtq2aNch8=" crossorigin="anonymous"></script>                <div id="a8dac8bf-8220-448b-a697-d69673d6c82b" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("a8dac8bf-8220-448b-a697-d69673d6c82b")) {                    Plotly.newPlot(                        "a8dac8bf-8220-448b-a697-d69673d6c82b",                        [{"boxmean":true,"marker":{"color":"#3b82f6"},"name":"Via 1","y":{"dtype":"f8","bdata":"bOxeddU3F0Bgmb6uu6n6v\u002fgp5fc\u002fegtAfYuwyAeME8BAJRS38Kmhv38NBVtLnPA\u002fPoumLX4OG8Aa9l0gR2UDwIAuLGvIUoY\u002f87OTywnuEkCURxjhfI0FwLrNgjcLOeQ\u002fyYbAYeapCsA6fo4U4UfrP5WlTCWNHRNAqq8TRgWbAUBtzmo1Xi4XwDhIzLdDnRPAZAJe1UX5FsAzt6PXjisIwDOw\u002fAc58hXAcpIFxdXYDkCvEwreJorxvzqkXs1MohJA\u002fP9XD3tA+b8AU7323ATyv\u002fa1o5dzhP6\u002fENT7Oh+C5b+A55skXDzSvwpMKBfCP+O\u002fVn6SxGQWCcB7WoD+sYQSwECBtNTDGPK\u002f6gIZsXEx7z+gxIxNdsSqPwsKWFZLvxHAB01BH2Zj8j92a\u002fLVl8cFwCODuvlD7RjAea4SJAck+b9lmO07MxEWwMHhJwaIIvw\u002fJqgvuyu48L8q\u002fxwTBv0OwOM3AwFqugjALhuBLkLV+789Dgw5EcQHwH6UDZYb4g7ApqtiBs1qDEDqnrBRifMGwCCOIE2jLgrALpP8oj3fG8DIvisumz7Hv5az7shS9eK\u002fkLDGsJy7vD\u002fdNPa9PUMQwPrFZytTHQNATpwnvcwoEcDitniwDvERwMM3x3JsHf+\u002ffow5WIuWAMDsS3CdazLYP5spSg6p7RVAWMvIue+a6L\u002f8bnEsEFsFQAJmLTeLPuU\u002fkqZe1XRICMCsNoY+dU0XwGegFbosawDAqwjeJFlWE8DMrrYrsOkOwNEz1EuqlfC\u002fHmuc0XJ8B8BiswP6xJ3kP67WiSRgPxzAm\u002fEmvuoaFMBLQQgTj0gVQC7Udi0RZuY\u002f8btprwm\u002f7L9Y2cXipP\u002fFP6FqXf94QRXAXPWQwYS7E8A6cmGWLIvhP8GGn\u002fBvox3AQLXXacc01r9uaPiFFggfwLWaqiRn6\u002fo\u002flAWdpmw13r\u002f88A8vP\u002fsCwMQH\u002fRd1iem\u002fUmO4uNaz8b+zyM6eC5cRwOJpPADcKRbAoQ+DuDn1BMCQVOhDGzHiv2U6+UpNJhLA3vpD4GiC97+y4ONfjO4JQPOWGJMipQHALe1dWkJXAsA="},"type":"box"},{"boxmean":true,"marker":{"color":"#3b82f6"},"name":"Via 2","y":{"dtype":"f8","bdata":"PuaBtuWdGMDc0MUwKcUBQPS4sfDJCgLALxK72d1nBsDzQjuTSSUUwDWxN+9j6fI\u002f0gHsL\u002fJ6+r\u002fwNI5Li1Lmv11Dze0nagPAXb6OsJBAE8AcKDB8oYTvvwh8xPNEA+S\u002fpjcXaMWLDsCQGWEJPDsPwB3I4H7abwDAtQCPotA8B8DofPOdwMABQFRq5lrlRhBADL12I2+xBcC6veR90YoNwOprFQrff+8\u002fAENvzCzd4r9CJpr1t1X2vzJhY03kjf2\u002fHk\u002foJ6Xl4z998XC+0Vftv4spdD2Jf+u\u002f4D7f1wWHuj\u002f\u002fCB5ydQkhwGSyoDhkV\u002fK\u002fQlsYtR8b878vKfp5YNUAwODvMpqZdgvAg2TPGIcFGcAfJMsnDQcewFerqSCiVgXACdUqckdoGMD6SW3WqGwAQGBj3q8hZ9G\u002fMkiUNYwwAsCNNWXKmlryP9UppaApwum\u002fu89BC7tFA8D2ObjmA1UCQPBm3v4SHei\u002fJl\u002f3D5s287\u002fA\u002f53tXqCYv0DMdOAxUcu\u002f5C4uQgWe0z\u002fDg25yCesDwEk\u002fwV2PAf+\u002fJM8M1S321T+WS9+8OePlvwDck9WKPa4\u002fynR77qQtEsAlK1qOc+D+v6+IRWPTsAbANV1oGOF+67\u002feEkaFCRLnP\u002fiMeAm8QAHAnJ3I8b+K5r+IUyvI+5nmv2aVoopTaeA\u002fwOs\u002fcAj65b8YtP3sCV33v+orKjSptQDA+gQbEY2p9b9G5sDwmz8GQK6hrAbglgpA8J1ni\u002fyyxT+sI9nj8GkGwEa5h9rnAeq\u002fRhzBxf8U6j8bvzkw\u002fsYXwEssFn+qOAPA9PTQe13RCkCIMutcgkbyvwfaithBqRHAslo6l1ToBcDl8f7kXa8awOx5nHZiNATAmOsnrsMiBsCztrUs9nYEwJqRLF+HaATAzxAj94h0BMB0aU7hJ6PZP07Sd46x4fS\u002fQLbE\u002fcicCMD453rjuuf+vyFnp6zNDhzAck0vlFaBA8DCnLyU4HcMQOMojUme+P4\u002fWKaSWk18wD\u002feCcpX1OIOwOaps9c3vfe\u002f8sdTQrHsEkCo4MnxLrb1v7EsTUoZife\u002fIyXV0c11\u002fD8="},"type":"box"},{"boxmean":true,"marker":{"color":"#3b82f6"},"name":"Via 3","y":{"dtype":"f8","bdata":"01kRMH5sCkAyKMyvwW7wP9lXz9SASwlApHlk59k1BsC9Q7zkpDAIQK8VxJ16dvW\u002fZN7dNqVo6D\u002fI\u002fa7xL8MVwNR3tHz5a9c\u002fhM0tP5Qn+b\u002fwLgYf\u002fb7BP+huWhpNmQrADncDDOf+FMDT9gJl8+f\u002fv+hgGAETi+Y\u002fAyV43RKJ\u002fb\u002f8watmrOsFwHHYlHAm2wPAGKV9mk6lAkDnmQ5PdZv8vxChLgLu\u002fxLA0648Q4rsA0BkAEVPYeTyv6B9udvFdKQ\u002fLhgxrvlqFcCb5NQrZXj6v4C0Hg3GBaI\u002fEJ0S7Ywu9T8Ya4tS5WjbP\u002frYTR1CFANADIjWFs\u002fP1b\u002fwuSuU3v4BwOTrgWnrXhTAS49Xrhf8BECQkp6KIOHZP4T6+Xo4GBdAYpULTkMcEUCJXFL+ovQEwKztNK1rw\u002fc\u002f9E0gOCoh9z\u002fIdmzqaOf7P3WMgObrsA3A\u002flPmr7Z\u002f\u002f7+a0cA+wVwAwDRuc1ivMwFA4VJHenGn6r9EdllH+z0MwNtfrD6sCA3AlI\u002fav\u002fFL+r+Yo6GAHGgTwJlfhU6oDw\u002fACY4XLnyk+L+2D5d7LoP1PxrGHOf4ReK\u002fUciRUkec879J6LsRjvkQwNrkwzAOwQ7AvImS6rkiGcBEomy8bH\u002fav2yZqrTUWfO\u002fo6TMIZbtBcDA+gztqnsUQFHgDSIEj\u002fq\u002f3FrvDXcyAkBmJNTVyLLtv+isqgv3lcQ\u002fENx+d\u002fUdEcCym54erojnvyy7q6nUPfA\u002fGrpiOvs1HMBfYmhJTYsEQKy1MuO9Wg7ACPtSdWIv\u002fb9c8Uyyjm8DwO69P8JGgfc\u002fOJ1u6Bil1D+EUAFHJ5AHwGQTi\u002fUkkAXA8ABMDiWjvL\u002fuSUN7aNMFwIARe4GgfAjAAnvsoNz3A8AgYXdCbN33PwSYik1oSxTAcbTx8CgqFMAg8ljGNFnVv1BCKHz5lAjANYtAjg7PFMDUFzxtvsfUP8p1zVP1eQnAR4LuN6SSEMAmnBHEeIQTwHUy139tNwNAFy5Pk+iQ\u002f79Vtf5snm0GQNDqeJHa\u002fNE\u002fRhZpo6efCsBTMg3CvFAEQFJxEVGwn\u002fS\u002fBHDT3BZq7T8="},"type":"box"},{"boxmean":true,"marker":{"color":"#dc2626"},"name":"Via 4","y":{"dtype":"f8","bdata":"\u002fGTayigCDcAKijVZBPUNwHAPMQOPjvW\u002fQBr2OEPMAsDa98Ecj1ADQJrTy3muvfU\u002f+bGvpRm6B8AOD5LrZZjYP7RBIS7NExzAgGcjTi\u002fc8L\u002frKCAe9SrIv6GgsXk1gw\u002fALCsdciDfD8A7X807zqXiv4grCvhDGADA0fyX7EeRCkCwC2E65DwLwLzo7yx609M\u002f06JzIMbFC0ALak5yysgFQDwyBDZx1+I\u002fnJ5PoHyWAsAFLf7eyWfzvyqf2tWZivI\u002fwQl61oW\u002f478g1QpObE2Uv1xoE6Yp2fy\u002fvLG8GSvM+b\u002fF5cD5DGUPQAqvHlFpFQJAtcaLsSzGGcByUhTU1RTiP6bl+SShDP0\u002fkL\u002frNx4KCcCWmyTxUv4LwJw03Ogkv\u002fu\u002fRIqbKhk6\u002fL\u002fu0jzho9H2v\u002fYyZdm4yQfAi8m+b63LFEBv+9IJoNsLwCCeYm32QfE\u002fXpNrEM6e8z8i3Pdl72LWv1zZEpO6xPM\u002faGdCT435CUDM2P5XmVz\u002fvw4QHIcBCQFAqOqZJuGMAkCPBztm4RcCwFMz2s+\u002fVhzASbFWOZ2w3L\u002fc8mAmebXSP++oeHzHgwHAqscFNOBo8r+yLF8Gd+sJQKCZ\u002f6Z5SOe\u002fG\u002fRAH8rw6z8qfw42nMb4vzhXtEb2rfC\u002fXZ8Rm2gu9b+oUImW1OLVP4sBg8\u002fAYuW\u002fnlSnJln44D9ViC2cGPzav\u002f1APL6qVe0\u002f+sSygefw8D8c8osgcEvev\u002ftG4IY5CgDAUKBtqIP2EMCtQEcMvDgSwAV+HXugweU\u002fHU4oMnoT4L\u002fMyErNM9T4vw6OGDdaFwfA8eUjZ+024L8ASwQja7z\u002fv1g2flcaLv0\u002f+vccXEMz6b\u002fbYh7AwC0GwE9HOAY7ygjA8s2FGFMP87+BvFSq9B0WQELJkf+pAvC\u002fBuIcYQ0cEMAsrOPa5NHzv6aORDLzmfQ\u002fbn+3RKLi\u002fD8glKWT8pL+P9adiBM0Fv8\u002faewnikt94T8aEwvtq0bgP\u002f4VA+\u002fAhgHAakLkM2z08j+kS7R96i\u002fPv5sAODCjKBNAkomnCr16DMCgfLxjQmEQQLgdf7GtxP6\u002fatd1DmbV9T8="},"type":"box"},{"boxmean":true,"marker":{"color":"#3b82f6"},"name":"Via 5","y":{"dtype":"f8","bdata":"bWhAHo1HCcAbWLazVvMAQGDaaPCo5d4\u002fphL\u002fPQqU+b+lFRDWbBkCQJ+cSgLt8Pm\u002fbhghLSH7CMB2NuFHWd8RwGkVZcOQdvK\u002fFDhsjmM09L8ic6wR+PcQwPNsdOEQwAPAhNy7vbNa2b\u002fW3h6WUkoOwG3LNj7OswhAw5QdpLepEcAot62I0nIHwJR+5CcsL\u002fa\u002f8iXkyPRpEkCneIxjx9ztvyWT8ttaXAzA8LQFPWKBGsDs6P0Coj4QwGQcooW5YRHAWP\u002fpfTfD3D+UNWrxm9kMwMhZH3bK0BHA920NHLUnAcB+xaXZGE\u002fov7qoy5sxNhvA7ngOcE8QDsAyzk8UEhcCwGBpUrR60+g\u002fY108XCBIBEBYCgCYuh3fP1CAj+WzRfa\u002fW2F5oPLxD8B2ZU\u002fIEOzwP0Q8swayQBnAZhh73wRdAsD0vctkv2Hav1yxBkoLJwfAVMKI8CyeFMB9xBQgxFADwOZmZG\u002fJqhDAfjCc\u002fKGgFcA+g9FIYA8KwEGN6wrz5BDAxBPdHDjGFEDdTaTyVXUQwJiVDYV9lPA\u002fqKJLJBmAGMBIHULj1+f4P2KiM4Suhu+\u002fYI68geIGDcBblUqBlGgVwAbf7duJaA\u002fAp9lfuv5PIMAiGvZfBR\u002f0v8wBgx1gqRjAlW6pce\u002fhAEDiyHUg7IH0P2DttTmIWNA\u002fIF3UBpjs6b+zd7O4BuPzv\u002fzIRniyJB3AqjuBNt1eBsAY1EcS36r0v2V3MyLgxPi\u002fesEO4CEH8j\u002f8RfowEZvhPzqV9US3s\u002fm\u002ffuyIh\u002f446r9IarxvBMP2PyaAuKQh0gHAv73PcBZxBMCoH004dngQwPz10+ldaBbASLYGAOaBEcCx+gL4Bd4AwJTHbhMC+hbAiHIQEokpDcCb7Fl5ppUTwN\u002fVoEk5xgTA8NBD5X9Jwb8gaEZdpnygP+CSpzXTTss\u002fJA4ZuO2KEMDuZA+YYVwLwFr69utjU\u002f+\u002fztE+OiHcEsBnvE3rPhMEQFUB0Io1qBXAV5U6xVrf8L8WUME5lNoXwD6jNuR+ARPASAaWEJL9B8CTQUTVqV\u002f+vwizNkrO\u002fQzAYwEMk1dkBUA="},"type":"box"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","margin":{"b":0,"l":0,"r":0,"t":30},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"shapes":[{"line":{"color":"#059669","dash":"dash"},"type":"line","x0":0,"x1":1,"xref":"x domain","y0":0,"y1":0,"yref":"y"}],"annotations":[{"showarrow":false,"text":"Nominal","x":1,"xanchor":"right","xref":"x domain","y":0,"yanchor":"bottom","yref":"y"}],"title":{"text":"Exemplo B \u2014 ANOVA de Um Fator por Via de Corte (Dados Sint\u00e9ticos: F = 4.91; p \u003c 0,001)"},"yaxis":{"title":{"text":"Desvio Dimensional Ilustrativo (mm)"}},"height":410,"showlegend":false},                        {"responsive": true}                    ).then(function(){
+                            
+var gd = document.getElementById('a8dac8bf-8220-448b-a697-d69673d6c82b');
+var x = new MutationObserver(function (mutations, observer) {{
+        var display = window.getComputedStyle(gd).display;
+        if (!display || display === 'none') {{
+            console.log([gd, 'removed!']);
+            Plotly.purge(gd);
+            observer.disconnect();
+        }}
+}});
+
+// Listen for the removal of the full notebook cells
+var notebookContainer = gd.closest('#notebook-container');
+if (notebookContainer) {{
+    x.observe(notebookContainer, {childList: true});
+}}
+
+// Listen for the clearing of the current output cell
+var outputEl = gd.closest('.output');
+if (outputEl) {{
+    x.observe(outputEl, {childList: true});
+}}
+
+                        })                };            </script>        </div>
+</div>
+</div>
+<hr>
+</section>
+</section>
+<section id="improve-control-engenharia-de-processo-governança-e-resultados" class="level2">
+<h2 class="anchored" data-anchor-id="improve-control-engenharia-de-processo-governança-e-resultados">4. Improve &amp; Control — Engenharia de Processo, Governança e Resultados</h2>
+<p>Com base nas causas raiz validadas estatisticamente ao longo de todo o diagnóstico, foi executado um plano de ação multifrente abrangendo planejamento, engenharia mecânica e rotina operacional:</p>
+<ol type="1">
+<li><strong>Alinhamento entre PCP e Produção:</strong> Definição e pactuação de critérios formais de programação entre Planejamento e Produção para respeitar o lote mínimo econômico e sequenciar SKUs por afinidade alergênica, reduzindo setups e perdas de partida.</li>
+<li><strong>Padronização Mecânica e Estabilidade de Linha:</strong> Equalização e calibração individualizada das vias de corte, ajuste de guias de alimentação e padronização de parâmetros operativos nas 3 linhas contínuas.</li>
+<li><strong>Rotina de Governança e Sustentação:</strong> Consolidação dos critérios de liberação de ordens e verificação periódica de estabilidade com as lideranças de fábrica, garantindo a sustentação dos ganhos e alcançando <strong><code>&gt; R$ 1,1M</code></strong> realizados em 5 meses (<strong><code>&gt; R$ 2,0M / ano</code></strong> anualizado).</li>
+</ol>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiada");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiada");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Código deslocável","output":"Saída deslocável"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

@@ -1,0 +1,218 @@
+:root {
+  --navy: #0f172a;
+  --slate: #334155;
+  --accent: #2563eb;
+  --emerald: #059669;
+  --emerald-bg: #ecfdf5;
+  --bg-soft: #f8fafc;
+  --border-light: #e2e8f0;
+}
+
+body {
+  color: #1e293b;
+  background-color: #ffffff;
+}
+
+/* Hero Banner */
+.hero-banner {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+  color: #ffffff;
+  padding: 2.75rem 2.25rem;
+  border-radius: 14px;
+  margin-bottom: 2rem;
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.2);
+}
+
+.hero-banner h1 {
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 2.1rem;
+  margin-bottom: 0.6rem;
+  border: none;
+}
+
+.hero-subtitle {
+  color: #cbd5e1;
+  font-size: 1.1rem;
+  max-width: 780px;
+  margin-bottom: 1.4rem;
+  line-height: 1.55;
+}
+
+.badge-row,
+.badge-row p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 0;
+}
+
+.tech-badge {
+  display: inline-block;
+  white-space: nowrap;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #f8fafc;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+/* KPI Cards */
+.kpi-card {
+  background: var(--bg-soft);
+  border: 1px solid var(--border-light);
+  border-top: 4px solid var(--accent);
+  border-radius: 10px;
+  padding: 1.25rem 1.4rem;
+  height: 100%;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+.kpi-card.kpi-saving {
+  border-top-color: var(--emerald);
+  background: linear-gradient(180deg, var(--emerald-bg) 0%, #ffffff 100%);
+}
+
+.kpi-label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #64748b;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.kpi-value {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.2;
+  margin-bottom: 0.35rem;
+}
+
+.kpi-card.kpi-saving .kpi-value {
+  color: #047857;
+}
+
+.kpi-desc {
+  font-size: 0.85rem;
+  color: #475569;
+}
+
+/* Case Study Cards */
+.case-card {
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  border-left: 5px solid var(--accent);
+  border-radius: 10px;
+  padding: 1.5rem 1.75rem;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.case-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.09);
+}
+
+.case-card h3 {
+  margin-top: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.case-card h3 a {
+  text-decoration: none;
+  color: var(--navy);
+}
+
+.case-card h3 a:hover {
+  color: var(--accent);
+}
+
+.case-meta,
+.case-meta p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.85rem;
+}
+
+.tag-pill {
+  display: inline-block;
+  white-space: nowrap;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
+}
+
+.tag-pill.saving-pill {
+  background: var(--emerald-bg);
+  color: #047857;
+}
+
+.btn-case {
+  display: inline-block;
+  margin-top: 0.5rem;
+  background: var(--navy);
+  color: #ffffff !important;
+  padding: 0.45rem 1rem;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.btn-case:hover {
+  background: var(--accent);
+}
+
+/* Headings and Tables */
+h2 {
+  color: var(--navy);
+  font-weight: 700;
+  border-bottom: 2px solid var(--border-light);
+  padding-bottom: 0.4rem;
+  margin-top: 2.2rem;
+}
+
+table {
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
+}
+
+thead th {
+  background-color: var(--navy) !important;
+  color: #ffffff !important;
+  font-weight: 600;
+}
+
+/* Ajustes responsivos para telas mobile */
+@media (max-width: 576px) {
+  .hero-banner {
+    padding: 1.75rem 1.25rem;
+  }
+
+  .hero-banner h1 {
+    font-size: 1.65rem;
+  }
+
+  .case-card {
+    padding: 1.25rem 1.15rem;
+  }
+
+  .tech-badge,
+  .tag-pill {
+    white-space: normal;
+    line-height: 1.35;
+    max-width: 100%;
+    border-radius: 12px;
+  }
+}
