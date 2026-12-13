@@ -154,9 +154,7 @@ ul.task-list li input[type="checkbox"] {
 <p>Saving Anualizado Projetado</p>
 </div>
 <div class="kpi-value">
-<blockquote class="blockquote">
-<p>R$ 2,3M / ano</p>
-</blockquote>
+<p>&gt; R$ 2,3M / ano</p>
 </div>
 <div class="kpi-desc">
 <p>Impacto financeiro consolidado dos dois projetos DMAIC concluídos.</p>
@@ -169,9 +167,7 @@ ul.task-list li input[type="checkbox"] {
 <p>Saving Realizado Auditado</p>
 </div>
 <div class="kpi-value">
-<blockquote class="blockquote">
-<p>R$ 1,1M</p>
-</blockquote>
+<p>&gt; R$ 1,1M</p>
 </div>
 <div class="kpi-desc">
 <p>Redução direta comprovada no custo de transformação nos primeiros 5 meses pós-projeto.</p>
@@ -301,7 +297,7 @@ ul.task-list li input[type="checkbox"] {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/operativelz4\.github\.io\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

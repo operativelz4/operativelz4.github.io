@@ -216,3 +216,8 @@ thead th {
     border-radius: 12px;
   }
 }
+
+.kpi-card.kpi-saving .kpi-value,
+.kpi-card.kpi-saving .kpi-value p {
+  color: #059669 !important;
+}
