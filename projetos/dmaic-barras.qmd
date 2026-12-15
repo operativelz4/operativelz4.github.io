@@ -21,10 +21,10 @@ Evolução de `[X%]` para `[Y%]` nas 3 linhas contínuas do setor.
 ::: {.g-col-12 .g-col-md-4}
 ::: {.kpi-card .kpi-saving}
 ::: {.kpi-label}
-Saving Realizado (5 Meses)
+Saving Realizado (6 Meses)
 :::
 ::: {.kpi-value}
-&gt; R$ 1,1M
+&gt; R$ 900 mil
 :::
 ::: {.kpi-desc}
 Economia auditada via diluição de custo fixo e redução de perdas.
@@ -38,10 +38,10 @@ Economia auditada via diluição de custo fixo e redução de perdas.
 Saving Anualizado
 :::
 ::: {.kpi-value}
-&gt; R$ 2,0M / ano
+&gt; R$ 1,8M / ano
 :::
 ::: {.kpi-desc}
-Superando a projeção inicial de > R$ 1,5M / ano (+36,2%).
+Superando a projeção inicial de > R$ 1,5M / ano (+18,7%).
 :::
 :::
 :::
@@ -217,4 +217,4 @@ Com base nas causas raiz validadas estatisticamente ao longo de todo o diagnóst
 
 1. **Alinhamento entre PCP e Produção:** Definição e pactuação de critérios formais de programação entre Planejamento e Produção para respeitar o lote mínimo econômico e sequenciar SKUs por afinidade alergênica, reduzindo setups e perdas de partida.
 2. **Padronização Mecânica e Estabilidade de Linha:** Equalização e calibração individualizada das vias de corte, ajuste de guias de alimentação e padronização de parâmetros operativos nas 3 linhas contínuas.
-3. **Rotina de Governança e Sustentação:** Consolidação dos critérios de liberação de ordens e verificação periódica de estabilidade com as lideranças de fábrica, garantindo a sustentação dos ganhos e alcançando **`> R$ 1,1M`** realizados em 5 meses (**`> R$ 2,0M / ano`** anualizado).
+3. **Rotina de Governança e Sustentação:** Consolidação dos critérios de liberação de ordens e verificação periódica de estabilidade com as lideranças de fábrica, garantindo a sustentação dos ganhos e alcançando **`> R$ 1,1M`** realizados em 6 meses (**`> R$ 2,0M / ano`** anualizado).

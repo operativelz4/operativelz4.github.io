@@ -26,7 +26,7 @@ toc: false
 Saving Anualizado Projetado
 :::
 ::: {.kpi-value}
-&gt; R$ 2,3M / ano
+&gt; R$ 2,0M / ano
 :::
 ::: {.kpi-desc}
 Impacto financeiro consolidado dos dois projetos DMAIC concluídos.
@@ -40,7 +40,7 @@ Impacto financeiro consolidado dos dois projetos DMAIC concluídos.
 Saving Realizado Auditado
 :::
 ::: {.kpi-value}
-&gt; R$ 1,1M
+&gt; R$ 1,0M
 :::
 ::: {.kpi-desc}
 Redução direta comprovada no custo de transformação nos primeiros 5 meses pós-projeto.
@@ -89,7 +89,7 @@ Eliminação do principal gargalo de disponibilidade de uma linha contínua atra
 [Teste Z de Proporção & ANOVA de Um Fator]{.tag-pill}
 [Governança PCP/Produção · SMED · CEP]{.tag-pill}
 :::
-Elevação da performance global de 3 linhas produtivas contínuas (superando a meta em +36% no saving anualizado) via estratificação multivariada de perdas, alinhamento operacional entre PCP e Produção, redução de setup e estabilização mecânica de corte.
+Elevação da performance global de 3 linhas produtivas contínuas (superando a meta em +18,7% no saving anualizado) via estratificação multivariada de perdas, alinhamento operacional entre PCP e Produção, redução de setup e estabilização mecânica de corte.
 
 [Ver metodologia, teste estatístico e resultados →](projetos/dmaic-barras.qmd){.btn-case}
 :::
