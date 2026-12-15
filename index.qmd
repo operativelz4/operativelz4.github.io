@@ -85,7 +85,7 @@ Eliminação do principal gargalo de disponibilidade de uma linha contínua atra
 ::: {.case-card}
 ### [2. Elevação do Índice de Performance (OEE) em Setor Multiproduto](projetos/dmaic-barras.qmd)
 ::: {.case-meta}
-[Saving: > R$ 2,0M / ano]{.tag-pill .saving-pill}
+[Saving: > R$ 1,8M / ano]{.tag-pill .saving-pill}
 [Teste Z de Proporção & ANOVA de Um Fator]{.tag-pill}
 [Governança PCP/Produção · SMED · CEP]{.tag-pill}
 :::
