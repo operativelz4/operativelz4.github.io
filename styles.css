@@ -326,3 +326,31 @@ thead th {
   margin: 0;
   line-height: 1.45;
 }
+
+/* Overrides SVG Mermaid */
+.arch-box svg {
+  max-width: 100%;
+  height: auto !important;
+  display: block;
+  margin: 0 auto;
+}
+
+.arch-box svg foreignObject {
+  overflow: visible !important;
+}
+
+.arch-box svg .flowchart-link,
+.arch-box svg path.path {
+  stroke: #334155 !important;
+  stroke-width: 2px !important;
+}
+
+.arch-box svg marker path {
+  fill: #334155 !important;
+  stroke: #334155 !important;
+}
+
+.arch-box svg .cluster-label text,
+.arch-box svg .cluster-label span {
+  font-weight: 700 !important;
+}
