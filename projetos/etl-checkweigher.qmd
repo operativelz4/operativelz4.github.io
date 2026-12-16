@@ -99,33 +99,33 @@ Foi projetado um pipeline *end-to-end* desacoplado, isolando ingestão, saneamen
 
 ::: {.arch-box}
 ```{mermaid}
-%%{init: {'theme': 'base', 'themeVariables': {'fontFamily': 'Inter, system-ui, sans-serif', 'primaryColor': '#ffffff', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#94a3b8', 'lineColor': '#334155', 'clusterBkg': '#f8fafc', 'clusterBorder': '#cbd5e1'}}}%%
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#ffffff', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#64748b', 'lineColor': '#334155', 'clusterBkg': '#f8fafc', 'clusterBorder': '#cbd5e1', 'fontSize': '13px'}}}%%
 flowchart TD
- subgraph L1["1. Origem de Dados (Chão de Fábrica)"]
+ subgraph L1["1. Origem de Dados"]
      direction LR
-     A1["<b>Checkweighers (3 Linhas × 3 Turnos)</b><br/>CSVs brutos via SharePoint / OneDrive"]
-     A2["<b>Histórico Legado</b><br/>Planilhas Excel (.xlsx)"]
+     A1["Checkweighers (3 Linhas × 3 Turnos)<br/>CSVs via SharePoint / OneDrive"]
+     A2["Histórico Legado<br/>Planilhas Excel (.xlsx)"]
  end
 
  subgraph L2["2. Pipeline ETL (Python CLI)"]
      direction TB
-     B1["<b>Sanitização & Streaming</b><br/>Limpeza de \x00 · Sniffer de delimitador · read_only=True"]
-     B2["<b>Regras de Negócio & Deduplicação</b><br/>Turno (A/B/C) · Vínculo SKU · seq_cw determinístico"]
-     B3["<b>Carga & Auditoria</b><br/>psycopg2 execute_values · Log transacional em etl_execucoes"]
+     B1["Sanitização & Streaming<br/>Remoção de \x00 · Sniffer CSV<br/>Leitura read_only=True"]
+     B2["Regras & Deduplicação<br/>Turno (A/B/C) · Vínculo SKU<br/>Chave seq_cw determinística"]
+     B3["Carga & Auditoria<br/>psycopg2 execute_values<br/>Log em etl_execucoes"]
      B1 --> B2 --> B3
  end
 
- subgraph L3["3. Persistência & Camada Semântica (PostgreSQL 17)"]
+ subgraph L3["3. Banco & Camada Semântica (PostgreSQL 17)"]
      direction LR
-     C1[("<b>Tabelas Fato & Dimensão</b><br/>fato_pesagens · dim_produtos · etl_execucoes")]
-     C2["<b>SQL Views Analíticas</b><br/>vw_bi_pesagens_validas · vw_bi_retrabalho_cw"]
+     C1[("Tabelas Fato & Dimensão<br/>fato_pesagens · dim_produtos<br/>etl_execucoes")]
+     C2["SQL Views Analíticas<br/>vw_bi_pesagens_validas<br/>vw_bi_retrabalho_cw"]
      C1 --> C2
  end
 
  subgraph L4["4. Analytics & Ritual Executivo (Power BI)"]
      direction LR
-     D1["<b>Star Schema & DAX Dinâmico</b><br/>Eixo híbrido (TOPN 5 dias) · Semáforo meta ≤ 6,0%"]
-     D2["<b>Dashboard Executivo & PPT</b><br/>Giveaway (kg), % NOK, σ (g) e % Expulsão"]
+     D1["Star Schema & DAX<br/>Eixo híbrido (TOPN 5 dias)<br/>Semáforo meta ≤ 6,0%"]
+     D2["Dashboard & PPT Executivo<br/>Giveaway (kg) · % NOK<br/>σ (g) · % Expulsão"]
      D1 --> D2
  end
 
