@@ -16,6 +16,8 @@ website:
         text: "Case 1: Gargalo Flowpack"
       - href: projetos/dmaic-barras.qmd
         text: "Case 2: Performance OEE"
+      - text: "Case 3: ETL Checkweigher"
+        href: projetos/etl-checkweigher.qmd
     right:
       - icon: github
         href: https://github.com/operalz4

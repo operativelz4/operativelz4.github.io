@@ -1,0 +1,224 @@
+---
+title: "Case 3: Pipeline ETL End-to-End e Monitoramento Estatístico (Checkweigher)"
+subtitle: "Engenharia de dados industriais com Python, PostgreSQL 17 e Power BI para controle de sobrepeso (giveaway)"
+---
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-4}
+::: {.kpi-card .kpi-saving}
+::: {.kpi-label}
+Tempo de Processamento
+:::
+::: {.kpi-value}
+-93,3%
+:::
+::: {.kpi-desc}
+Redução de 105 min (1h45) para 7 min/dia na consolidação dos 3 turnos.
+:::
+:::
+:::
+
+::: {.g-col-12 .g-col-md-4}
+::: {.kpi-card .kpi-saving}
+::: {.kpi-label}
+Capacidade Recuperada
+:::
+::: {.kpi-value}
++36 h / mês
+:::
+::: {.kpi-desc}
+98 minutos/dia liberados (22 dias úteis) para análise de causa raiz.
+:::
+:::
+:::
+
+::: {.g-col-12 .g-col-md-4}
+::: {.kpi-card}
+::: {.kpi-label}
+Cobertura & Governança
+:::
+::: {.kpi-value}
+100% Unitária
+:::
+::: {.kpi-desc}
+Rastreabilidade transacional em 3 linhas contínuas e 3 turnos.
+:::
+:::
+:::
+:::
+
+::: {.callout-note}
+## Nota de Confidencialidade (NDA)
+Nomes de tabelas internas, caminhos de rede e códigos de SKU proprietários foram anonimizados. Os trechos de **SQL** e **DAX** abaixo reproduzem a arquitetura real de produção com identificadores genéricos.
+:::
+
+## 1. Contexto e Problema Operacional
+
+Em uma operação industrial de produção contínua estruturada em **3 linhas e 3 turnos**, balanças dinâmicas (*Checkweighers*) inspecionam **100% das unidades produzidas** em tempo real. Embora os equipamentos gerassem registros unitários de pesagem, o fluxo analítico sofria com gargalos críticos de engenharia e governança:
+
+* **Retrabalho Diário de Consolidação:** A extração dos arquivos brutos, o cruzamento manual com padrões nominais por SKU e a atualização de gráficos consumiam **105 minutos (1h45min) por dia**.
+* **Risco de Distorção Estatística:** Arquivos CSV exportados pelas balanças apresentavam bytes nulos (`\x00`), delimitadores inconsistentes e múltiplos eventos registrados no mesmo segundo, gerando risco de perda ou duplicação de registros em planilhas.
+* **Visibilidade Reativa:** Sem segregação automatizada entre unidades aprovadas e rejeições físicas (subpeso, duplo e expulsão), o cálculo de sobrepeso (*giveaway*) e dispersão ficava contaminado, atrasando a atuação das lideranças de turno.
+
+---
+
+## 2. Arquitetura da Solução (4 Camadas)
+
+Foi projetado um pipeline *end-to-end* desacoplado, isolando ingestão, saneamento, regras de negócio e camada semântica antes do consumo visual:
+
+::: {.arch-box}
+```{mermaid}
+flowchart TD
+ subgraph L1["1. Origem de Dados (Chão de Fábrica)"]
+     A1["Checkweighers (3 Linhas × 3 Turnos)<br/>CSVs Brutos via SharePoint/OneDrive"]
+     A2["Histórico Legado<br/>Planilhas Excel (.xlsx)"]
+ end
+
+ subgraph L2["2. Pipeline ETL (Python CLI)"]
+     B1["Sanitização & Streaming<br/>Remoção de \x00 · Sniffer de Delimitador · read_only=True"]
+     B2["Regras de Negócio & Deduplicação<br/>Turno (A/B/C) · Vínculo SKU · seq_cw Determinístico"]
+     B3["Carga & Auditoria<br/>psycopg2 execute_values · Log em etl_execucoes"]
+ end
+
+ subgraph L3["3. Persistência & Camada Semântica (PostgreSQL 17)"]
+     C1[("Tabelas Fato & Dimensão<br/>fato_pesagens · dim_produtos · etl_execucoes")]
+     C2["SQL Views Analíticas<br/>vw_bi_pesagens_validas · vw_bi_retrabalho_cw"]
+ end
+
+ subgraph L4["4. Analytics & Ritual Executivo (Power BI)"]
+     D1["Star Schema & DAX<br/>Eixo Híbrido (TOPN 5 dias) · Semáforo Meta ≤ 6%"]
+     D2["Dashboard Executivo & PPT<br/>KPIs de Giveaway, % NOK e Dispersão por Turno"]
+ end
+
+ A1 --> B1
+ A2 --> B1
+ B1 --> B2 --> B3 --> C1 --> C2 --> D1 --> D2
+```
+:::
+
+---
+
+## 3. Engenharia de Dados e Camada Semântica (Python + PostgreSQL 17)
+
+### Ingestão Resiliente e Deduplicação Determinística
+Os scripts CLI modulares (`etl_pesagens_cw.py` e `migrar_historico_excel.py`) operam com credenciais isoladas em `.env` e executam quatro etapas críticas:
+
+1. **Sanitização e Leitura em Streaming:** Limpeza preventiva de caracteres nulos (`\x00`), detecção automática de separadores nos CSVs brutos e leitura em modo *streaming* (`openpyxl` com `read_only=True`) para arquivos históricos volumosos sem estouro de memória.
+2. **Enriquecimento Operacional:** Classificação automática do turno (`A`, `B` ou `C`) a partir do *timestamp* da balança, associação ao SKU vigente por faixa horária (`dim_produtos`) e cálculo unitário de desvio relativo: `sobrepeso_pct = (peso_real - peso_padrao) / peso_padrao`.
+3. **Chave Sequencial Determinística (`seq_cw`):** Como linhas de alta cadência pesam múltiplas unidades dentro do mesmo segundo, o pipeline gera um contador sequencial por *timestamp* e linha, garantindo idempotência nas reexecuções sem descartar unidades legítimas.
+4. **Banco em User-Space & Auditoria:** Instância **PostgreSQL 17** configurada em espaço de usuário (gerenciada via `pg_ctl.exe` com rotina automatizada de verificação de ciclo de vida e limpeza de `postmaster.pid`), com carga em lote (`execute_values`) e registro transacional de volume, tempo e status na tabela `etl_execucoes`.
+
+### Segregação na Camada SQL (`vw_bi_pesagens_validas`)
+Para impedir dupla contagem e evitar filtros pesados dentro do Power BI, a separação entre unidades aprovadas e eventos de rejeição física (`vw_bi_retrabalho_cw`) é resolvida diretamente no banco relacional:
+
+```sql
+CREATE OR REPLACE VIEW public.vw_bi_pesagens_validas AS
+SELECT
+ f.id_pesagem,
+ f.data_hora_pesagem,
+ DATE(f.data_hora_pesagem) AS data_producao,
+ f.codigo_linha,
+ f.turno,
+ f.codigo_sku,
+ p.categoria_produto,
+ f.peso_real_g,
+ f.peso_padrao_g,
+ (f.peso_real_g - f.peso_padrao_g) AS giveaway_g,
+ ROUND(
+     ((f.peso_real_g - f.peso_padrao_g) / NULLIF(f.peso_padrao_g, 0))::numeric,
+     6
+ ) AS sobrepeso_pct,
+ CASE
+     WHEN ((f.peso_real_g - f.peso_padrao_g) / NULLIF(f.peso_padrao_g, 0)) > 0.06
+         THEN 1
+     ELSE 0
+ END AS flag_nok_6pct
+FROM public.fato_pesagens f
+INNER JOIN public.dim_produtos p
+ ON f.codigo_sku = p.codigo_sku
+WHERE f.status_pesagem = 'VALIDA'
+  AND f.peso_real_g > 0
+  AND f.peso_padrao_g > 0;
+```
+
+---
+
+## 4. Modelagem Star Schema, DAX Dinâmico e Evolução Visual
+
+No **Power BI**, o modelo foi estruturado em **Star Schema** conectando as duas views fato (`vw_bi_pesagens_validas` e `vw_bi_retrabalho_cw`) às dimensões `dCalendario`, `dProdutos`, `dLinha` e `dTurno` por meio de relacionamentos `1:N` unidirecionais.
+
+### Eixo Temporal Híbrido e Formatação Semântica (DAX)
+Para permitir que a liderança acompanhe no mesmo visual a tendência histórica mensal, o acumulado parcial do mês vigente (`(Ant.)`) e os **últimos 5 dias úteis com produção** (`dd/MM`), foi implementada uma lógica dinâmica combinando `TOPN` e formatação condicional semântica (`≤ 6,0%` vs. `> 6,0%`):
+
+```dax
+// Coluna Calculada na dCalendario: Meses fechados + mês parcial + últimos 5 dias produtivos
+Eixo_Periodo =
+VAR Ultimos5Dias =
+ TOPN(
+     5,
+     FILTER(
+         ALL(dCalendario[Data]),
+         CALCULATE(COUNTROWS(vw_bi_pesagens_validas)) > 0
+     ),
+     dCalendario[Data], DESC
+ )
+VAR EhUltimos5 = dCalendario[Data] IN Ultimos5Dias
+VAR DataCorte = MINX(Ultimos5Dias, dCalendario[Data])
+RETURN
+SWITCH(
+ TRUE(),
+ EhUltimos5, FORMAT(dCalendario[Data], "dd/MM"),
+ dCalendario[Data] < DataCorte
+     && YEAR(dCalendario[Data]) = YEAR(DataCorte)
+     && MONTH(dCalendario[Data]) = MONTH(DataCorte),
+     FORMAT(dCalendario[Data], "mmm") & " (Ant.)",
+ dCalendario[Data] < DataCorte,
+     FORMAT(dCalendario[Data], "mmm"),
+ BLANK()
+)
+
+// Medida de Semáforo Semântico para barras recentes (Meta ≤ 6,0%)
+Cor_Semaforo_Sobrepeso =
+VAR Valor = [Sobrepeso Médio (%)]
+RETURN
+SWITCH(
+ TRUE(),
+ ISBLANK(Valor), "#CBD5E1",
+ Valor <= 0.06, "#334155",
+ "#B91C1C"
+)
+```
+
+### Evolução da Interface Analítica (Antes vs. Depois)
+
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-6}
+::: {.img-compare}
+**Antes — Consolidação Manual (Planilhas + Slides)**
+![](../assets/cw-antes.png){fig-alt="Gráficos manuais estáticos de sobrepeso por turno"}
+*Processo manual sujeito a falhas de fórmula, sem indicador de giveaway líquido ou taxa de rejeição integrada.*
+:::
+:::
+
+::: {.g-col-12 .g-col-md-6}
+::: {.img-compare}
+**Depois — Pipeline PostgreSQL + Power BI (DAX Dinâmico)**
+![](../assets/cw-depois.png){fig-alt="Dashboard Power BI com KPIs estatísticos e eixo temporal híbrido"}
+*Atualização automatizada em 7 min com semáforo de meta (`≤ 6,0%`), giveaway em kg, `% NOK` e eixo híbrido (meses + últimos 5 dias úteis).*
+:::
+:::
+:::
+
+---
+
+## 5. Impacto Operacional e Resultados
+
+A substituição do fluxo manual pela arquitetura **Python + PostgreSQL + Power BI** transformou a rotina diária de gestão de peso e perdas:
+
+| Dimensão Operacional | Cenário Anterior (Manual) | Cenário Atual (ETL + BI) | Ganho / Impacto |
+| :--- | :--- | :--- | :--- |
+| **Tempo de Consolidação Diária** | 105 min (1h45min) | **7 min** (execução + conferência) | **-93,3% (-98 min/dia)** |
+| **Horas Analíticas Recuperadas** | 0 h (esforço 100% braçal) | **~36 h/mês** (22 dias úteis) | Foco em causa raiz e CEP |
+| **Granularidade & Auditoria** | Agregação manual em planilhas | **100% unitária** com log `etl_execucoes` | Rastreabilidade total |
+| **Indicadores de Controle** | Apenas sobrepeso médio estático | **Sobrepeso Médio/Ponderado, Giveaway (kg), `% NOK (>6%)`, `σ (g)` e `% Expulsão`** | Tomada de decisão por turno |

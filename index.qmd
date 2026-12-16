@@ -68,7 +68,7 @@ Validação de causa raiz por testes de hipótese (p < 0,001), Poka-Yokes e SMED
 Para proteção de segredo industrial, **valores operacionais internos (eficiências, velocidades de linha, custos unitários e parâmetros de máquina) foram censurados** (`[X%]`, `[R$ X]`), apresentando os **resultados financeiros em ordens de grandeza** para demonstração de impacto sem exposição contábil. Os datasets nos blocos de código Python são **sintéticos e ilustrativos**, preservando fielmente a estrutura estatística aplicada nos projetos reais.
 :::
 
-## Estudos de Caso (DMAIC)
+## Estudos de Caso (DMAIC & Engenharia de Dados)
 
 ::: {.case-card}
 ### [1. Redução de Gargalo em Linha de Embalagem Flowpack](projetos/dmaic-flowpack.qmd)
@@ -92,4 +92,16 @@ Eliminação do principal gargalo de disponibilidade de uma linha contínua atra
 Elevação da performance global de 3 linhas produtivas contínuas (superando a meta em +18,7% no saving anualizado) via estratificação multivariada de perdas, alinhamento operacional entre PCP e Produção, redução de setup e estabilização mecânica de corte.
 
 [Ver metodologia, teste estatístico e resultados →](projetos/dmaic-barras.qmd){.btn-case}
+:::
+
+::: {.case-card}
+### [3. Pipeline ETL End-to-End e Monitoramento Estatístico (Checkweigher)](projetos/etl-checkweigher.qmd)
+::: {.case-meta}
+[Tempo Operacional: -93,3% (105 → 7 min/dia)]{.tag-pill .saving-pill}
+[Python · PostgreSQL 17 · SQL Views]{.tag-pill}
+[Power BI · Star Schema · DAX]{.tag-pill}
+:::
+Automação completa da ingestão de pesagens unitárias em linha contínua (3 linhas, 3 turnos), substituindo consolidações manuais em planilhas por pipeline ETL em Python, camada semântica em PostgreSQL e painel executivo dinâmico em Power BI (`+36 h/mês` recuperadas).
+
+[Ver arquitetura, código SQL/DAX e resultados →](projetos/etl-checkweigher.qmd){.btn-case}
 :::
