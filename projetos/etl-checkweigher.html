@@ -185,10 +185,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#ingestão-resiliente-e-deduplicação-determinística" id="toc-ingestão-resiliente-e-deduplicação-determinística" class="nav-link" data-scroll-target="#ingestão-resiliente-e-deduplicação-determinística">Ingestão Resiliente e Deduplicação Determinística</a></li>
   <li><a href="#segregação-na-camada-sql-vw_bi_pesagens_validas" id="toc-segregação-na-camada-sql-vw_bi_pesagens_validas" class="nav-link" data-scroll-target="#segregação-na-camada-sql-vw_bi_pesagens_validas">Segregação na Camada SQL (<code>vw_bi_pesagens_validas</code>)</a></li>
   </ul></li>
-  <li><a href="#modelagem-star-schema-dax-dinâmico-e-evolução-visual" id="toc-modelagem-star-schema-dax-dinâmico-e-evolução-visual" class="nav-link" data-scroll-target="#modelagem-star-schema-dax-dinâmico-e-evolução-visual">4. Modelagem Star Schema, DAX Dinâmico e Evolução Visual</a>
+  <li><a href="#modelagem-star-schema-e-dax-dinâmico" id="toc-modelagem-star-schema-e-dax-dinâmico" class="nav-link" data-scroll-target="#modelagem-star-schema-e-dax-dinâmico">4. Modelagem Star Schema e DAX Dinâmico</a>
   <ul class="collapse">
   <li><a href="#eixo-temporal-híbrido-e-formatação-semântica-dax" id="toc-eixo-temporal-híbrido-e-formatação-semântica-dax" class="nav-link" data-scroll-target="#eixo-temporal-híbrido-e-formatação-semântica-dax">Eixo Temporal Híbrido e Formatação Semântica (DAX)</a></li>
-  <li><a href="#evolução-da-interface-analítica-antes-vs.-depois" id="toc-evolução-da-interface-analítica-antes-vs.-depois" class="nav-link" data-scroll-target="#evolução-da-interface-analítica-antes-vs.-depois">Evolução da Interface Analítica (Antes vs.&nbsp;Depois)</a></li>
   </ul></li>
   <li><a href="#impacto-operacional-e-resultados" id="toc-impacto-operacional-e-resultados" class="nav-link" data-scroll-target="#impacto-operacional-e-resultados">5. Impacto Operacional e Resultados</a></li>
   </ul>
@@ -271,6 +270,34 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Nomes de tabelas internas, caminhos de rede e códigos de SKU proprietários foram anonimizados. Os trechos de <strong>SQL</strong> e <strong>DAX</strong> abaixo reproduzem a arquitetura real de produção com identificadores genéricos.</p>
 </div>
 </div>
+<div class="compare-wrapper">
+<section id="transformação-visual-analítica-antes-vs.-depois" class="level3 compare-header">
+<h3 class="anchored" data-anchor-id="transformação-visual-analítica-antes-vs.-depois">Transformação Visual &amp; Analítica (Antes vs.&nbsp;Depois)</h3>
+<p><span class="zoom-hint">Clique nas imagens para ampliar</span></p>
+</section>
+<div class="grid">
+<div class="g-col-12 g-col-md-6">
+<div class="img-compare">
+<div>
+<p><span class="compare-badge badge-before">Antes · Consolidação Manual (105 min/dia)</span> <img src="../assets/cw-antes.png" class="img-fluid" alt="Gráficos manuais estáticos de sobrepeso por turno"></p>
+</div>
+<p class="compare-caption">
+Planilhas e slides atualizados manualmente, sujeitos a falhas de fórmula, sem indicador de <em>giveaway</em> líquido (kg) ou taxa de rejeição integrada.
+</p>
+</div>
+</div>
+<div class="g-col-12 g-col-md-6">
+<div class="img-compare is-after">
+<div>
+<p><span class="compare-badge badge-after">Depois · PostgreSQL 17 + Power BI (7 min/dia)</span> <img src="../assets/cw-depois.png" class="img-fluid" alt="Dashboard Power BI com KPIs estatísticos e eixo temporal híbrido"></p>
+</div>
+<p class="compare-caption">
+Atualização automatizada com semáforo de meta (<code>≤ 6,0%</code>), <em>giveaway</em> em kg, <code>% NOK</code> e eixo híbrido (meses fechados + últimos 5 dias produtivos).
+</p>
+</div>
+</div>
+</div>
+</div>
 <section id="contexto-e-problema-operacional" class="level2">
 <h2 class="anchored" data-anchor-id="contexto-e-problema-operacional">1. Contexto e Problema Operacional</h2>
 <p>Em uma operação industrial de produção contínua estruturada em <strong>3 linhas e 3 turnos</strong>, balanças dinâmicas (<em>Checkweighers</em>) inspecionam <strong>100% das unidades produzidas</strong> em tempo real. Embora os equipamentos gerassem registros unitários de pesagem, o fluxo analítico sofria com gargalos críticos de engenharia e governança:</p>
@@ -291,31 +318,54 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p></p><figure class="figure"><p></p>
 <div>
 
-<pre class="mermaid mermaid-js">flowchart TD
+<pre class="mermaid mermaid-js">%%{init: {'theme': 'base', 'themeVariables': {'fontFamily': 'Inter, system-ui, sans-serif', 'primaryColor': '#ffffff', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#94a3b8', 'lineColor': '#334155', 'clusterBkg': '#f8fafc', 'clusterBorder': '#cbd5e1'}}}%%
+flowchart TD
  subgraph L1["1. Origem de Dados (Chão de Fábrica)"]
-     A1["Checkweighers (3 Linhas × 3 Turnos)&lt;br/&gt;CSVs Brutos via SharePoint/OneDrive"]
-     A2["Histórico Legado&lt;br/&gt;Planilhas Excel (.xlsx)"]
+     direction LR
+     A1["&lt;b&gt;Checkweighers (3 Linhas × 3 Turnos)&lt;/b&gt;&lt;br/&gt;CSVs brutos via SharePoint / OneDrive"]
+     A2["&lt;b&gt;Histórico Legado&lt;/b&gt;&lt;br/&gt;Planilhas Excel (.xlsx)"]
  end
 
  subgraph L2["2. Pipeline ETL (Python CLI)"]
-     B1["Sanitização &amp; Streaming&lt;br/&gt;Remoção de \x00 · Sniffer de Delimitador · read_only=True"]
-     B2["Regras de Negócio &amp; Deduplicação&lt;br/&gt;Turno (A/B/C) · Vínculo SKU · seq_cw Determinístico"]
-     B3["Carga &amp; Auditoria&lt;br/&gt;psycopg2 execute_values · Log em etl_execucoes"]
+     direction TB
+     B1["&lt;b&gt;Sanitização &amp; Streaming&lt;/b&gt;&lt;br/&gt;Limpeza de \x00 · Sniffer de delimitador · read_only=True"]
+     B2["&lt;b&gt;Regras de Negócio &amp; Deduplicação&lt;/b&gt;&lt;br/&gt;Turno (A/B/C) · Vínculo SKU · seq_cw determinístico"]
+     B3["&lt;b&gt;Carga &amp; Auditoria&lt;/b&gt;&lt;br/&gt;psycopg2 execute_values · Log transacional em etl_execucoes"]
+     B1 --&gt; B2 --&gt; B3
  end
 
  subgraph L3["3. Persistência &amp; Camada Semântica (PostgreSQL 17)"]
-     C1[("Tabelas Fato &amp; Dimensão&lt;br/&gt;fato_pesagens · dim_produtos · etl_execucoes")]
-     C2["SQL Views Analíticas&lt;br/&gt;vw_bi_pesagens_validas · vw_bi_retrabalho_cw"]
+     direction LR
+     C1[("&lt;b&gt;Tabelas Fato &amp; Dimensão&lt;/b&gt;&lt;br/&gt;fato_pesagens · dim_produtos · etl_execucoes")]
+     C2["&lt;b&gt;SQL Views Analíticas&lt;/b&gt;&lt;br/&gt;vw_bi_pesagens_validas · vw_bi_retrabalho_cw"]
+     C1 --&gt; C2
  end
 
  subgraph L4["4. Analytics &amp; Ritual Executivo (Power BI)"]
-     D1["Star Schema &amp; DAX&lt;br/&gt;Eixo Híbrido (TOPN 5 dias) · Semáforo Meta ≤ 6%"]
-     D2["Dashboard Executivo &amp; PPT&lt;br/&gt;KPIs de Giveaway, % NOK e Dispersão por Turno"]
+     direction LR
+     D1["&lt;b&gt;Star Schema &amp; DAX Dinâmico&lt;/b&gt;&lt;br/&gt;Eixo híbrido (TOPN 5 dias) · Semáforo meta ≤ 6,0%"]
+     D2["&lt;b&gt;Dashboard Executivo &amp; PPT&lt;/b&gt;&lt;br/&gt;Giveaway (kg), % NOK, σ (g) e % Expulsão"]
+     D1 --&gt; D2
  end
 
- A1 --&gt; B1
- A2 --&gt; B1
- B1 --&gt; B2 --&gt; B3 --&gt; C1 --&gt; C2 --&gt; D1 --&gt; D2
+ L1 --&gt; L2
+ L2 --&gt; L3
+ L3 --&gt; L4
+
+ classDef src fill:#f1f5f9,stroke:#64748b,stroke-width:1.5px,color:#0f172a;
+ classDef etl fill:#eff6ff,stroke:#2563eb,stroke-width:1.5px,color:#0f172a;
+ classDef db fill:#f0fdfa,stroke:#0d9488,stroke-width:1.5px,color:#0f172a;
+ classDef bi fill:#ecfdf5,stroke:#059669,stroke-width:1.5px,color:#0f172a;
+
+ class A1,A2 src;
+ class B1,B2,B3 etl;
+ class C1,C2 db;
+ class D1,D2 bi;
+
+ style L1 fill:#f8fafc,stroke:#94a3b8,stroke-width:1.5px,color:#0f172a
+ style L2 fill:#f8fafc,stroke:#3b82f6,stroke-width:1.5px,color:#1e3a8a
+ style L3 fill:#f8fafc,stroke:#14b8a6,stroke-width:1.5px,color:#115e59
+ style L4 fill:#f8fafc,stroke:#10b981,stroke-width:1.5px,color:#065f46
 </pre>
 </div>
 <p></p></figure><p></p>
@@ -370,8 +420,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <hr>
 </section>
 </section>
-<section id="modelagem-star-schema-dax-dinâmico-e-evolução-visual" class="level2">
-<h2 class="anchored" data-anchor-id="modelagem-star-schema-dax-dinâmico-e-evolução-visual">4. Modelagem Star Schema, DAX Dinâmico e Evolução Visual</h2>
+<section id="modelagem-star-schema-e-dax-dinâmico" class="level2">
+<h2 class="anchored" data-anchor-id="modelagem-star-schema-e-dax-dinâmico">4. Modelagem Star Schema e DAX Dinâmico</h2>
 <p>No <strong>Power BI</strong>, o modelo foi estruturado em <strong>Star Schema</strong> conectando as duas views fato (<code>vw_bi_pesagens_validas</code> e <code>vw_bi_retrabalho_cw</code>) às dimensões <code>dCalendario</code>, <code>dProdutos</code>, <code>dLinha</code> e <code>dTurno</code> por meio de relacionamentos <code>1:N</code> unidirecionais.</p>
 <section id="eixo-temporal-híbrido-e-formatação-semântica-dax" class="level3">
 <h3 class="anchored" data-anchor-id="eixo-temporal-híbrido-e-formatação-semântica-dax">Eixo Temporal Híbrido e Formatação Semântica (DAX)</h3>
@@ -412,21 +462,6 @@ SWITCH(
  Valor &lt;= 0.06, "#334155",
  "#B91C1C"
 )</code></pre>
-</section>
-<section id="evolução-da-interface-analítica-antes-vs.-depois" class="level3">
-<h3 class="anchored" data-anchor-id="evolução-da-interface-analítica-antes-vs.-depois">Evolução da Interface Analítica (Antes vs.&nbsp;Depois)</h3>
-<div class="grid">
-<div class="g-col-12 g-col-md-6">
-<div class="img-compare">
-<p><strong>Antes — Consolidação Manual (Planilhas + Slides)</strong> <img src="../assets/cw-antes.png" class="img-fluid" alt="Gráficos manuais estáticos de sobrepeso por turno"> <em>Processo manual sujeito a falhas de fórmula, sem indicador de giveaway líquido ou taxa de rejeição integrada.</em></p>
-</div>
-</div>
-<div class="g-col-12 g-col-md-6">
-<div class="img-compare">
-<p><strong>Depois — Pipeline PostgreSQL + Power BI (DAX Dinâmico)</strong> <img src="../assets/cw-depois.png" class="img-fluid" alt="Dashboard Power BI com KPIs estatísticos e eixo temporal híbrido"> <em>Atualização automatizada em 7 min com semáforo de meta (<code>≤ 6,0%</code>), giveaway em kg, <code>% NOK</code> e eixo híbrido (meses + últimos 5 dias úteis).</em></p>
-</div>
-</div>
-</div>
 <hr>
 </section>
 </section>
