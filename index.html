@@ -107,6 +107,10 @@ ul.task-list li input[type="checkbox"] {
     <a class="nav-link" href="./projetos/dmaic-barras.html"> 
 <span class="menu-text">Case 2: Performance OEE</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./projetos/etl-checkweigher.html"> 
+<span class="menu-text">Case 3: ETL Checkweigher</span></a>
+  </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
@@ -201,8 +205,8 @@ ul.task-list li input[type="checkbox"] {
 <p>Para proteção de segredo industrial, <strong>valores operacionais internos (eficiências, velocidades de linha, custos unitários e parâmetros de máquina) foram censurados</strong> (<code>[X%]</code>, <code>[R$ X]</code>), apresentando os <strong>resultados financeiros em ordens de grandeza</strong> para demonstração de impacto sem exposição contábil. Os datasets nos blocos de código Python são <strong>sintéticos e ilustrativos</strong>, preservando fielmente a estrutura estatística aplicada nos projetos reais.</p>
 </div>
 </div>
-<section id="estudos-de-caso-dmaic" class="level2">
-<h2 class="anchored" data-anchor-id="estudos-de-caso-dmaic">Estudos de Caso (DMAIC)</h2>
+<section id="estudos-de-caso-dmaic-engenharia-de-dados" class="level2">
+<h2 class="anchored" data-anchor-id="estudos-de-caso-dmaic-engenharia-de-dados">Estudos de Caso (DMAIC &amp; Engenharia de Dados)</h2>
 <section id="redução-de-gargalo-em-linha-de-embalagem-flowpack" class="level3 case-card">
 <h3 class="anchored" data-anchor-id="redução-de-gargalo-em-linha-de-embalagem-flowpack"><a href="./projetos/dmaic-flowpack.html">1. Redução de Gargalo em Linha de Embalagem Flowpack</a></h3>
 <div class="case-meta">
@@ -218,6 +222,14 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <p>Elevação da performance global de 3 linhas produtivas contínuas (superando a meta em +18,7% no saving anualizado) via estratificação multivariada de perdas, alinhamento operacional entre PCP e Produção, redução de setup e estabilização mecânica de corte.</p>
 <p><a href="./projetos/dmaic-barras.html" class="btn-case">Ver metodologia, teste estatístico e resultados →</a></p>
+</section>
+<section id="pipeline-etl-end-to-end-e-monitoramento-estatístico-checkweigher" class="level3 case-card">
+<h3 class="anchored" data-anchor-id="pipeline-etl-end-to-end-e-monitoramento-estatístico-checkweigher"><a href="./projetos/etl-checkweigher.html">3. Pipeline ETL End-to-End e Monitoramento Estatístico (Checkweigher)</a></h3>
+<div class="case-meta">
+<p><span class="tag-pill saving-pill">Tempo Operacional: -93,3% (105 → 7 min/dia)</span> <span class="tag-pill">Python · PostgreSQL 17 · SQL Views</span> <span class="tag-pill">Power BI · Star Schema · DAX</span></p>
+</div>
+<p>Automação completa da ingestão de pesagens unitárias em linha contínua (3 linhas, 3 turnos), substituindo consolidações manuais em planilhas por pipeline ETL em Python, camada semântica em PostgreSQL e painel executivo dinâmico em Power BI (<code>+36 h/mês</code> recuperadas).</p>
+<p><a href="./projetos/etl-checkweigher.html" class="btn-case">Ver arquitetura, código SQL/DAX e resultados →</a></p>
 </section>
 
 

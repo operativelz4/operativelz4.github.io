@@ -1,15 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://operativelz4.github.io/projetos/dmaic-flowpack.html</loc>
-    <lastmod>2026-12-13T17:00:16.644Z</lastmod>
-  </url>
-  <url>
-    <loc>https://operativelz4.github.io/index.html</loc>
-    <lastmod>2026-12-15T22:14:35.390Z</lastmod>
+    <loc>https://operativelz4.github.io/projetos/etl-checkweigher.html</loc>
+    <lastmod>2026-12-16T21:10:02.996Z</lastmod>
   </url>
   <url>
     <loc>https://operativelz4.github.io/projetos/dmaic-barras.html</loc>
     <lastmod>2026-12-15T22:07:58.004Z</lastmod>
+  </url>
+  <url>
+    <loc>https://operativelz4.github.io/index.html</loc>
+    <lastmod>2026-12-16T21:10:02.995Z</lastmod>
+  </url>
+  <url>
+    <loc>https://operativelz4.github.io/projetos/dmaic-flowpack.html</loc>
+    <lastmod>2026-12-13T17:00:16.644Z</lastmod>
   </url>
 </urlset>
