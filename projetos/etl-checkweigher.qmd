@@ -1,6 +1,7 @@
 ---
 title: "Case 3: Pipeline ETL End-to-End e Monitoramento Estatístico (Checkweigher)"
 subtitle: "Engenharia de dados industriais com Python, PostgreSQL 17 e Power BI para controle de sobrepeso (giveaway)"
+lightbox: true
 ---
 
 ::: {.grid}
@@ -52,6 +53,36 @@ Rastreabilidade transacional em 3 linhas contínuas e 3 turnos.
 Nomes de tabelas internas, caminhos de rede e códigos de SKU proprietários foram anonimizados. Os trechos de **SQL** e **DAX** abaixo reproduzem a arquitetura real de produção com identificadores genéricos.
 :::
 
+
+::: {.compare-wrapper}
+::: {.compare-header}
+### Transformação Visual & Analítica (Antes vs. Depois)
+[Clique nas imagens para ampliar]{.zoom-hint}
+:::
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-6}
+::: {.img-compare}
+<div>
+[Antes · Consolidação Manual (105 min/dia)]{.compare-badge .badge-before}
+![](../assets/cw-antes.png){fig-alt="Gráficos manuais estáticos de sobrepeso por turno"}
+</div>
+<p class="compare-caption">Planilhas e slides atualizados manualmente, sujeitos a falhas de fórmula, sem indicador de <em>giveaway</em> líquido (kg) ou taxa de rejeição integrada.</p>
+:::
+:::
+
+::: {.g-col-12 .g-col-md-6}
+::: {.img-compare .is-after}
+<div>
+[Depois · PostgreSQL 17 + Power BI (7 min/dia)]{.compare-badge .badge-after}
+![](../assets/cw-depois.png){fig-alt="Dashboard Power BI com KPIs estatísticos e eixo temporal híbrido"}
+</div>
+<p class="compare-caption">Atualização automatizada com semáforo de meta (<code>≤ 6,0%</code>), <em>giveaway</em> em kg, <code>% NOK</code> e eixo híbrido (meses fechados + últimos 5 dias produtivos).</p>
+:::
+:::
+:::
+:::
+
 ## 1. Contexto e Problema Operacional
 
 Em uma operação industrial de produção contínua estruturada em **3 linhas e 3 turnos**, balanças dinâmicas (*Checkweighers*) inspecionam **100% das unidades produzidas** em tempo real. Embora os equipamentos gerassem registros unitários de pesagem, o fluxo analítico sofria com gargalos críticos de engenharia e governança:
@@ -68,31 +99,54 @@ Foi projetado um pipeline *end-to-end* desacoplado, isolando ingestão, saneamen
 
 ::: {.arch-box}
 ```{mermaid}
+%%{init: {'theme': 'base', 'themeVariables': {'fontFamily': 'Inter, system-ui, sans-serif', 'primaryColor': '#ffffff', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#94a3b8', 'lineColor': '#334155', 'clusterBkg': '#f8fafc', 'clusterBorder': '#cbd5e1'}}}%%
 flowchart TD
  subgraph L1["1. Origem de Dados (Chão de Fábrica)"]
-     A1["Checkweighers (3 Linhas × 3 Turnos)<br/>CSVs Brutos via SharePoint/OneDrive"]
-     A2["Histórico Legado<br/>Planilhas Excel (.xlsx)"]
+     direction LR
+     A1["<b>Checkweighers (3 Linhas × 3 Turnos)</b><br/>CSVs brutos via SharePoint / OneDrive"]
+     A2["<b>Histórico Legado</b><br/>Planilhas Excel (.xlsx)"]
  end
 
  subgraph L2["2. Pipeline ETL (Python CLI)"]
-     B1["Sanitização & Streaming<br/>Remoção de \x00 · Sniffer de Delimitador · read_only=True"]
-     B2["Regras de Negócio & Deduplicação<br/>Turno (A/B/C) · Vínculo SKU · seq_cw Determinístico"]
-     B3["Carga & Auditoria<br/>psycopg2 execute_values · Log em etl_execucoes"]
+     direction TB
+     B1["<b>Sanitização & Streaming</b><br/>Limpeza de \x00 · Sniffer de delimitador · read_only=True"]
+     B2["<b>Regras de Negócio & Deduplicação</b><br/>Turno (A/B/C) · Vínculo SKU · seq_cw determinístico"]
+     B3["<b>Carga & Auditoria</b><br/>psycopg2 execute_values · Log transacional em etl_execucoes"]
+     B1 --> B2 --> B3
  end
 
  subgraph L3["3. Persistência & Camada Semântica (PostgreSQL 17)"]
-     C1[("Tabelas Fato & Dimensão<br/>fato_pesagens · dim_produtos · etl_execucoes")]
-     C2["SQL Views Analíticas<br/>vw_bi_pesagens_validas · vw_bi_retrabalho_cw"]
+     direction LR
+     C1[("<b>Tabelas Fato & Dimensão</b><br/>fato_pesagens · dim_produtos · etl_execucoes")]
+     C2["<b>SQL Views Analíticas</b><br/>vw_bi_pesagens_validas · vw_bi_retrabalho_cw"]
+     C1 --> C2
  end
 
  subgraph L4["4. Analytics & Ritual Executivo (Power BI)"]
-     D1["Star Schema & DAX<br/>Eixo Híbrido (TOPN 5 dias) · Semáforo Meta ≤ 6%"]
-     D2["Dashboard Executivo & PPT<br/>KPIs de Giveaway, % NOK e Dispersão por Turno"]
+     direction LR
+     D1["<b>Star Schema & DAX Dinâmico</b><br/>Eixo híbrido (TOPN 5 dias) · Semáforo meta ≤ 6,0%"]
+     D2["<b>Dashboard Executivo & PPT</b><br/>Giveaway (kg), % NOK, σ (g) e % Expulsão"]
+     D1 --> D2
  end
 
- A1 --> B1
- A2 --> B1
- B1 --> B2 --> B3 --> C1 --> C2 --> D1 --> D2
+ L1 --> L2
+ L2 --> L3
+ L3 --> L4
+
+ classDef src fill:#f1f5f9,stroke:#64748b,stroke-width:1.5px,color:#0f172a;
+ classDef etl fill:#eff6ff,stroke:#2563eb,stroke-width:1.5px,color:#0f172a;
+ classDef db fill:#f0fdfa,stroke:#0d9488,stroke-width:1.5px,color:#0f172a;
+ classDef bi fill:#ecfdf5,stroke:#059669,stroke-width:1.5px,color:#0f172a;
+
+ class A1,A2 src;
+ class B1,B2,B3 etl;
+ class C1,C2 db;
+ class D1,D2 bi;
+
+ style L1 fill:#f8fafc,stroke:#94a3b8,stroke-width:1.5px,color:#0f172a
+ style L2 fill:#f8fafc,stroke:#3b82f6,stroke-width:1.5px,color:#1e3a8a
+ style L3 fill:#f8fafc,stroke:#14b8a6,stroke-width:1.5px,color:#115e59
+ style L4 fill:#f8fafc,stroke:#10b981,stroke-width:1.5px,color:#065f46
 ```
 :::
 
@@ -143,7 +197,7 @@ WHERE f.status_pesagem = 'VALIDA'
 
 ---
 
-## 4. Modelagem Star Schema, DAX Dinâmico e Evolução Visual
+## 4. Modelagem Star Schema e DAX Dinâmico
 
 No **Power BI**, o modelo foi estruturado em **Star Schema** conectando as duas views fato (`vw_bi_pesagens_validas` e `vw_bi_retrabalho_cw`) às dimensões `dCalendario`, `dProdutos`, `dLinha` e `dTurno` por meio de relacionamentos `1:N` unidirecionais.
 
@@ -188,27 +242,6 @@ SWITCH(
  "#B91C1C"
 )
 ```
-
-### Evolução da Interface Analítica (Antes vs. Depois)
-
-
-::: {.grid}
-::: {.g-col-12 .g-col-md-6}
-::: {.img-compare}
-**Antes — Consolidação Manual (Planilhas + Slides)**
-![](../assets/cw-antes.png){fig-alt="Gráficos manuais estáticos de sobrepeso por turno"}
-*Processo manual sujeito a falhas de fórmula, sem indicador de giveaway líquido ou taxa de rejeição integrada.*
-:::
-:::
-
-::: {.g-col-12 .g-col-md-6}
-::: {.img-compare}
-**Depois — Pipeline PostgreSQL + Power BI (DAX Dinâmico)**
-![](../assets/cw-depois.png){fig-alt="Dashboard Power BI com KPIs estatísticos e eixo temporal híbrido"}
-*Atualização automatizada em 7 min com semáforo de meta (`≤ 6,0%`), giveaway em kg, `% NOK` e eixo híbrido (meses + últimos 5 dias úteis).*
-:::
-:::
-:::
 
 ---
 
